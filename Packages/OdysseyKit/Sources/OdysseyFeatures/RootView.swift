@@ -60,14 +60,17 @@ public struct OdysseyRootView: View {
                 }
             }
             .overlay(alignment: .bottom) {
-                // Voyage: swipe up from the bottom edge returns to Space. Tight band, no glass.
+                // Voyage: swipe up from the lower edge returns to Space. No glass. The band starts
+                // above the home indicator (the bottom few points belong to the system's home
+                // gesture, which keeps working) and is tall enough to catch a thumb swipe.
                 if !uiHidden, mode == .voyage, journey?.isActive == true {
                     Color.clear
-                        .frame(height: 28)
+                        .frame(height: 96)
                         .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
-                        .gesture(DragGesture(minimumDistance: 16).onEnded { v in
-                            if v.translation.height < -24 { go(.space) }
+                        .gesture(DragGesture(minimumDistance: 12).onEnded { v in
+                            let up = -v.translation.height
+                            if up > 36, up > abs(v.translation.width) { go(.space) }
                         })
                         .accessibilityHidden(true)
                 }
