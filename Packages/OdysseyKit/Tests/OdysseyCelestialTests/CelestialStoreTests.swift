@@ -148,11 +148,13 @@ struct CelestialStoreTests {
         #expect(try store.waypoints(course: orion, ordinals: 500 ... 600).isEmpty)
     }
 
-    @Test(arguments: [
-        (5 * minute, "SOL-MOON"), (13 * minute, "SOL-MARS"), (14 * minute, "SOL-JUPITER"),
-        (30 * minute, "SOL-PLUTO"), (34 * minute, "SOL-PLUTO"), (35 * minute, "ORI 1"),
-        (1 * hour + 33 * minute, "ORI 12"), (3 * hour, "ORI 30"),
-    ])
+    static let destinationCases: [(Int, String)] = [
+        (300, "SOL-MOON"), (780, "SOL-MARS"), (840, "SOL-JUPITER"),
+        (1_800, "SOL-PLUTO"), (2_040, "SOL-PLUTO"), (2_100, "ORI 1"),
+        (5_580, "ORI 12"), (10_800, "ORI 30"),
+    ]
+
+    @Test(arguments: destinationCases)
     func destination(target: Int, key: String) throws {
         #expect(try store.destination(course: orion, targetSeconds: target)?.object.key == key)
     }
@@ -178,18 +180,21 @@ struct CelestialStoreTests {
         #expect(try dockKey(150) == "SOL-MOON")
     }
 
-    @Test(arguments: [
-        (6.0 * 60, "SOL-MOON"),         // tie Moon(5)/Mercury(7) → already passed
-        (6.0 * 60 + 1, "SOL-MERCURY"),
-        (12.5 * 60, "SOL-MARS"),        // tie Mars(11)/Jupiter(14)? 1.5 vs 1.5 → passed
-        (12.6 * 60, "SOL-JUPITER"),
-        (28.0 * 60, "SOL-NEPTUNE"),     // tie Neptune(26)/Pluto(30) → passed
-        (29.0 * 60, "SOL-PLUTO"),
-        (32.5 * 60, "SOL-PLUTO"),       // tie Pluto(30)/slot 1(35) → passed
-        (33.0 * 60, "ORI 1"),
-        (57.0 * 60, "ORI 5"),           // slot 5 = 55 min
-        (58.0 * 60, "ORI 6"),
-    ])
+    /// (elapsed seconds, expected object). Ties go to the waypoint already passed.
+    static let dockCases: [(TimeInterval, String)] = [
+        (360, "SOL-MOON"),      // Moon 5 / Mercury 7 tie
+        (361, "SOL-MERCURY"),
+        (750, "SOL-MARS"),      // Mars 11 / Jupiter 14 tie
+        (756, "SOL-JUPITER"),
+        (1_680, "SOL-NEPTUNE"), // Neptune 26 / Pluto 30 tie
+        (1_740, "SOL-PLUTO"),
+        (1_950, "SOL-PLUTO"),   // Pluto 30 / slot 1 (35) tie
+        (1_980, "ORI 1"),
+        (3_420, "ORI 5"),       // slot 5 = 55 min
+        (3_480, "ORI 6"),
+    ]
+
+    @Test(arguments: dockCases)
     func dockNearest(elapsed: TimeInterval, key: String) throws {
         #expect(try dockKey(elapsed) == key)
     }
