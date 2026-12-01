@@ -10,3 +10,10 @@ get $B/a004800/a004851/starmap_2020_4k.exr starmap_2020_4k.exr
 get $B/a004800/a004851/hiptyc_2020_4k.exr hiptyc_2020_4k.exr
 get https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v41.csv hyg_v41.csv
 ls -la
+# Solar System Scope textures, CC BY 4.0 (commercial use OK, credit "Solar System Scope")
+S=https://www.solarsystemscope.com/textures/download
+for f in 8k_earth_daymap.jpg 8k_earth_nightmap.jpg 8k_earth_clouds.jpg 8k_mars.jpg 8k_jupiter.jpg 8k_saturn.jpg \
+         8k_saturn_ring_alpha.png 8k_mercury.jpg 4k_venus_atmosphere.jpg 2k_uranus.jpg 2k_neptune.jpg; do
+  get $S/$f $f
+done
+ls -la
