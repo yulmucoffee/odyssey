@@ -1,4 +1,4 @@
-"""Load HYG, OpenNGC, curated YAML (and optionally cached Gaia) into one keyed catalogue."""
+"""Load AT-HYG, OpenNGC, curated YAML (and optionally cached Gaia) into one keyed catalogue."""
 from __future__ import annotations
 
 import csv
@@ -35,10 +35,12 @@ class Kind(IntEnum):
 
 class DistSrc(IntEnum):
     CURATED = 0
-    HIPPARCOS = 1  # via HYG
+    HIPPARCOS = 1  # Hipparcos/Gliese via AT-HYG
     GAIA_BJ = 2  # Bailer-Jones (2021) geometric
     OPENNGC_PAX = 3
     EPHEMERIS = 4  # solar-system body: dist_ly is a mean heliocentric distance
+    GAIA_DR3 = 5  # Gaia DR3 parallax via AT-HYG
+    GAIA_DR2 = 6  # Gaia DR2 parallax via AT-HYG
 
 
 @dataclass
@@ -82,35 +84,44 @@ def _f(s: str) -> float | None:
     return v if math.isfinite(v) else None
 
 
-# ---------------------------------------------------------------- HYG
+# ---------------------------------------------------------------- AT-HYG
 
-def load_hyg(path: Path) -> dict[str, Obj]:
+ATHYG_DIST_SRC = {"G_R3": DistSrc.GAIA_DR3, "G_R2": DistSrc.GAIA_DR2, "HIP": DistSrc.HIPPARCOS,
+                  "GJ": DistSrc.HIPPARCOS}
+
+
+def load_athyg(path: Path) -> dict[str, Obj]:
+    """AT-HYG v3.2: Tycho-2 + HYG with Gaia DR3 distances for most stars (CC BY-SA 4.0, Gaia-derived)."""
+    import gzip
     out: dict[str, Obj] = {}
-    with open(path, newline="", encoding="utf-8") as f:
+    with gzip.open(path, "rt", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["id"] == "0":
-                continue  # Sol
+            src = ATHYG_DIST_SRC.get(r["dist_src"])
             dist_pc = _f(r["dist"])
-            if dist_pc is None or dist_pc <= 0 or dist_pc >= 100000:
-                continue  # HYG marks unknown distances with 100000
+            if src is None or dist_pc is None or dist_pc <= 0 or r["proper"] == "Sol":
+                continue
             if r["hip"]:
                 key = f"HIP {int(r['hip'])}"
             elif r["hd"]:
                 key = f"HD {int(r['hd'])}"
             elif r["gl"].strip():
                 key = r["gl"].strip()
+            elif r["gaia"]:
+                key = f"Gaia DR3 {r['gaia']}" if src != DistSrc.GAIA_DR2 else f"Gaia DR2 {r['gaia']}"
+            elif r["tyc"]:
+                key = f"TYC {r['tyc']}"
             else:
-                key = f"HYG {r['id']}"
+                continue
             if key in out:
                 continue
             bv = _f(r["ci"])
             o = Obj(
                 key=key, kind=Kind.STAR,
                 ra=float(r["ra"]) * 15.0, dec=float(r["dec"]),
-                dist_ly=dist_pc * LY_PER_PC, dist_src=DistSrc.HIPPARCOS,
+                dist_ly=dist_pc * LY_PER_PC, dist_src=src,
                 vmag=_f(r["mag"]), absmag=_f(r["absmag"]), bv=bv,
                 teff=bv_to_teff(bv) if bv is not None and -0.4 < bv < 2.5 else None,
-                sources={"hyg"},
+                sources={"athyg"},
             )
             if r["proper"].strip():
                 o.names["en"] = r["proper"].strip()
@@ -199,15 +210,15 @@ def load_curated(path: Path) -> list[dict]:
         return yaml.safe_load(f)["objects"]
 
 
-def merge(hyg: dict[str, Obj], ngc: dict[str, Obj], ngc_alias: dict[str, str],
+def merge(stars: dict[str, Obj], ngc: dict[str, Obj], ngc_alias: dict[str, str],
           curated: list[dict], gaia: dict[str, Obj] | None = None) -> dict[str, Obj]:
     """Curated entries override catalogue fields; catalogue rows fill what curated leaves out."""
     cat: dict[str, Obj] = {}
-    cat.update(hyg)
+    cat.update(stars)
     cat.update(ngc)
     if gaia:
         for k, o in gaia.items():
-            if k in cat:  # HIP cross-match: take the better distance, keep HYG photometry
+            if k in cat:  # HIP cross-match: take the better distance, keep catalogue photometry
                 h = cat[k]
                 h.dist_ly, h.dist_src, h.dist_err = o.dist_ly, o.dist_src, o.dist_err
                 h.sources |= o.sources

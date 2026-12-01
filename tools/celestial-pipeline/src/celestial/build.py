@@ -124,10 +124,15 @@ def content_hash(db: sqlite3.Connection, meta: dict[str, str]) -> str:
 
 
 ATTRIBUTION = {
-    "hyg": ("HYG Database v4.1", "David Nash / astronexus, https://github.com/astronexus/HYG-Database",
-            "CC BY-SA 4.0",
-            "Compiled from Hipparcos (ESA, new reduction by F. van Leeuwen 2007), Yale Bright Star and "
-            "Gliese catalogues. Star proper names follow the IAU Working Group on Star Names (WGSN)."),
+    "athyg": ("AT-HYG v3.2 (Augmented Tycho-HYG)", "David Nash / astronexus, https://codeberg.org/astronexus/athyg",
+              "CC BY-SA 4.0",
+              "Built from Hipparcos and Tycho-2 (ESA, 1997, ESA SP-1200), Gaia DR3, Yale Bright Star and "
+              "Gliese-Jahreiss catalogues; star names from the IAU WGSN. This work has made use of data from the "
+              "European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia "
+              "Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). "
+              "Funding for the DPAC has been provided by national institutions, in particular the institutions "
+              "participating in the Gaia Multilateral Agreement. Gaia data: CC BY-NC 3.0 IGO; commercial use needs "
+              "prior ESA authorisation (data.licences@esa.int)."),
     "openngc": ("OpenNGC", "Mattia Verga, https://github.com/mattiaverga/OpenNGC", "CC BY-SA 4.0",
                 "NGC/IC/addendum objects: type, position, size, position angle, parallax."),
     "curated": ("Odyssey curated objects", "Odyssey project (tools/celestial-pipeline/curated)",
@@ -146,9 +151,10 @@ ATTRIBUTION = {
 def write_attribution(path: Path, used_sources: set[str], versions: dict[str, str]) -> None:
     lines = ["# Celestial DB attribution", "",
              "`celestial.sqlite` is a derived database. Because it adapts CC BY-SA 4.0 data, the database "
-             "is distributed under **CC BY-SA 4.0**; the app's code is a separate work and is not affected.",
+             "is distributed under **CC BY-SA 4.0**; the app's code is a separate work and is not affected. "
+             "It contains Gaia-derived distances (CC BY-NC 3.0 IGO): commercial distribution needs ESA authorisation.",
              ""]
-    for key in ("hyg", "openngc", "curated", "gaia"):
+    for key in ("athyg", "openngc", "curated", "gaia"):
         if key not in used_sources:
             continue
         title, who, lic, note = ATTRIBUTION[key]

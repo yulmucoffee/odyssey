@@ -3,7 +3,7 @@
 Builds Odyssey's read-only `celestial.sqlite` (docs/PLAN.md §5–§6).
 
 ```
-uv run celestial build            # fetch pinned sources → courses → out/celestial.sqlite, report.md, ATTRIBUTION.md
+uv run celestial build            # 100 h, ~25 s; fetch pinned sources → courses → out/celestial.sqlite, report.md, ATTRIBUTION.md
 uv run celestial validate         # §6.4 gates on an existing DB (CI)
 uv run celestial gaia-queries     # write tube ADQL along each course to queries/gaia/
 uv run pytest
@@ -12,10 +12,10 @@ uv run pytest
 ## Inputs
 | Source | Pin | Licence |
 |---|---|---|
-| HYG v4.1 (Hipparcos + Yale + Gliese, IAU names) | astronexus/HYG-Database @ `c7f7f88`, sha256 in `sources.py` | CC BY-SA 4.0 |
+| AT-HYG v3.2, V < 11 subset (Tycho-2 + HYG 4.1 + Gaia DR3 distances, IAU names), ~850k stars | astronexus/ATHYG-Database @ `650346e`, sha256 in `sources.py` | CC BY-SA 4.0; contains Gaia data (CC BY-NC 3.0 IGO) |
 | OpenNGC NGC + addendum | `v20260501` | CC BY-SA 4.0 |
 | `curated/objects.yaml`, `curated/courses.yaml` | this repo | ours (DB ships CC BY-SA 4.0) |
-| Gaia DR3 + Bailer-Jones 2021 (optional, `--with-gaia`) | saved ADQL in `queries/gaia/`, results in `data/gaia/` | **CC BY-NC 3.0 IGO**, off by default |
+| Gaia DR3 direct tube queries + Bailer-Jones 2021 (optional, `--with-gaia`, for P8 depth) | saved ADQL in `queries/gaia/`, results in `data/gaia/` | CC BY-NC 3.0 IGO |
 
 Gaia results are fetched with `python3 scripts/gaia_fetch.py queries/gaia data/gaia` (stdlib only) on a machine
 that can reach `gea.esac.esa.int`; the cloud sandbox cannot.

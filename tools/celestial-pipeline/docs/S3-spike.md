@@ -45,7 +45,12 @@ The V < 11 subset (2.6× the stars) or Gaia G < 12 tube queries (`queries/gaia`)
 3. With Gaia data (direct or via AT-HYG), 24–100 h is feasible after small milestone retiming.
 4. Size: well under 25 MB. Extrapolating from 24 h, 4 × 1,195 slots plus ~5k objects stays < 1 MB.
 
-## Unblocking 24–100 h (choose one)
+## Decision (Yulmu, 2026-12-01): use Gaia
+The star layer now comes from AT-HYG v3.2 (V < 11), whose distances are mostly Gaia DR3. All 4 courses
+validate to 100 h (1,195 slots each), DB 0.91 MB. Commercial release still needs ESA authorisation
+(P9 licence checklist).
+
+## Options considered for 24–100 h
 - Ask ESA for commercial authorisation (data.licences@esa.int) covering Gaia DR3, Hipparcos and Tycho-2.
   If granted: `celestial gaia-queries`, then `scripts/gaia_fetch.py` on a networked machine, then `build --hours 100 --with-gaia`.
 - Or change PLAN §5.3 so 24–100 h travels more slowly (reach about 1,500–2,000 ly at 100 h) and only uses

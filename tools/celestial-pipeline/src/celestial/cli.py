@@ -11,7 +11,7 @@ import yaml
 
 from . import gaia
 from .build import write_attribution, write_db
-from .catalog import load_curated, load_hyg, load_openngc, merge
+from .catalog import load_athyg, load_curated, load_openngc, merge
 from .course import Path as CoursePath, build_course, course_milestones, max_slot_for_hours, minutes_for_slot
 from .sources import OPENNGC_TAG, SOURCES, fetch_all
 from .validate import validate
@@ -29,10 +29,10 @@ def load_courses() -> list[dict]:
 
 def load_catalogue(with_gaia: bool):
     paths = fetch_all()
-    hyg = load_hyg(paths["hyg"])
+    stars = load_athyg(paths["athyg"])
     ngc, alias = load_openngc([paths["openngc"], paths["openngc_addendum"]])
     g = gaia.load_cached(ROOT / "data" / "gaia") if with_gaia else None
-    return merge(hyg, ngc, alias, load_curated(CURATED / "objects.yaml"), g)
+    return merge(stars, ngc, alias, load_curated(CURATED / "objects.yaml"), g)
 
 
 def fmt_t(slot: int) -> str:
@@ -76,7 +76,7 @@ def cmd_build(a) -> int:
         used.update(w.obj.key for w in cb.waypoints)
         builds.append(cb)
     OUT.mkdir(exist_ok=True)
-    srcs = {s for o in cat.values() for s in o.sources} & {"hyg", "openngc", "curated", "gaia"}
+    srcs = {s for o in cat.values() for s in o.sources} & {"athyg", "openngc", "curated", "gaia"}
     if not a.with_gaia:
         srcs.discard("gaia")
     meta = {"sources": ",".join(sorted(srcs)),
@@ -84,7 +84,7 @@ def cmd_build(a) -> int:
             "max_hours": str(a.hours)}
     db = OUT / "celestial.sqlite"
     h = write_db(db, cat, builds, specs, meta)
-    write_attribution(OUT / "ATTRIBUTION.md", srcs, {"hyg": "v4.1 @ " + SOURCES["hyg"].url.split("/")[5][:12],
+    write_attribution(OUT / "ATTRIBUTION.md", srcs, {"athyg": "v3.2 @ " + SOURCES["athyg"].url.split("/")[5][:12],
                                                      "openngc": OPENNGC_TAG})
     res = validate(db, specs, OUT / "ATTRIBUTION.md")
     report(OUT / "report.md", builds, res, cat, h, a.with_gaia)
@@ -116,7 +116,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="celestial")
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
-    b.add_argument("--hours", type=float, default=24.0, help="24 until a commercial-use source exists for 24–100 h (see docs/S3-spike.md)")
+    b.add_argument("--hours", type=float, default=100.0)
     b.add_argument("--with-gaia", action="store_true", help="include cached Gaia rows (non-commercial licence)")
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser("validate")

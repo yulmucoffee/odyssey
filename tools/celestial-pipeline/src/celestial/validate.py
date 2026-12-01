@@ -95,7 +95,7 @@ def validate(db_path: Path, course_specs: list[dict], attribution: Path | None =
     if attribution is not None:
         text = attribution.read_text() if attribution.exists() else ""
         for src in meta.get("sources", "").split(","):
-            title = {"hyg": "HYG", "openngc": "OpenNGC", "curated": "curated", "gaia": "Gaia"}.get(src)
+            title = {"athyg": "AT-HYG", "openngc": "OpenNGC", "curated": "curated", "gaia": "Gaia"}.get(src)
             if title and title not in text:
                 res.errors.append(f"attribution manifest is missing {src}")
     db.close()

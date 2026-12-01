@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / ".cache"
 
-HYG_COMMIT = "c7f7f883fe678cc7680169a50ccd7dcc49b060ce"  # astronexus/HYG-Database, HYG v4.1
+ATHYG_COMMIT = "650346e2bc57f664eb411bc5f44ffd94b8006af2"  # astronexus/ATHYG-Database (GitHub mirror), AT-HYG v3.2
 OPENNGC_TAG = "v20260501"  # mattiaverga/OpenNGC
 OPENNGC_COMMIT = "36cb178a0f69dba8bfc03a99c10512831edf1c6b"
 
@@ -23,11 +23,11 @@ class Source:
 
 
 SOURCES = {
-    "hyg": Source(
-        "HYG v4.1",
-        f"https://raw.githubusercontent.com/astronexus/HYG-Database/{HYG_COMMIT}/hyg/CURRENT/hygdata_v41.csv",
-        "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd",
-        "hygdata_v41.csv",
+    "athyg": Source(
+        "AT-HYG v3.2 (V < 11 subset)",
+        f"https://raw.githubusercontent.com/astronexus/ATHYG-Database/{ATHYG_COMMIT}/data/subsets/athyg_32_reduced_m11.csv.gz",
+        "088019536303efe73f7710d65633a7b658aa2ac5bfd2506e7e0e9bc65ce9e786",
+        "athyg_32_reduced_m11.csv.gz",
     ),
     "openngc": Source(
         f"OpenNGC {OPENNGC_TAG}",
