@@ -1,0 +1,25 @@
+[project]
+name = "celestial-pipeline"
+version = "0.1.0"
+description = "Builds Odyssey's read-only celestial.sqlite (PLAN §6)"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.3.5",
+  "pyyaml==6.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+celestial = "celestial.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/celestial"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

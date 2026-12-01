@@ -1,0 +1,112 @@
+# Odyssey launch courses. Milestones pin objects (keys from objects.yaml) to planned times in minutes.
+# Grid: the solar tour (0-30 min, Pluto at 30) is shared and not listed; after it, t = 30 + 5k minutes.
+# Regions: label for the Live Activity from the given minute onward.
+courses:
+  - key: centaurus
+    sort: 0
+    name: {en: "CENTAURUS", ko: "켄타우루스"}
+    milestones:
+      - {object: "SC-VOYAGER-2", t_min: 40}  # Voyager 2, 40m
+      - {object: "HIP 70890", t_min: 50}  # Proxima Centauri, 50m
+      - {object: "HIP 71683", t_min: 55}  # Alpha Centauri A, 55m
+      - {object: "HIP 71908", t_min: 220}  # Alpha Circini, 3h40
+      - {object: "HIP 68702", t_min: 700}  # Hadar, 11h40
+      - {object: "HIP 66657", t_min: 740}  # Epsilon Centauri, 12h20
+      - {object: "NGC 5460", t_min: 2275}  # NGC 5460, 37h55
+      - {object: "NGC 5139", t_min: 18000}  # Omega Centauri, 300h00
+      - {object: "NGC 5128", t_min: 210000}  # Centaurus A, 3500h00
+      - {object: "NGC 5236", t_min: 216000}  # Southern Pinwheel Galaxy, 3600h00
+      - {object: "NGC 4696", t_min: 330000}  # Centaurus Cluster, 5500h00
+    regions:
+      - {from_min: 30, key: "OUTER SOLAR SYSTEM"}
+      - {from_min: 50, key: "LOCAL BUBBLE"}
+      - {from_min: 600, key: "GOULD BELT"}
+      - {from_min: 1440, key: "ORION ARM"}
+      - {from_min: 5400, key: "SAGITTARIUS ARM"}
+      - {from_min: 12000, key: "HALO"}
+      - {from_min: 60000, key: "LOCAL GROUP"}
+      - {from_min: 180000, key: "VIRGO SUPERCLUSTER"}
+      - {from_min: 420000, key: "COSMIC WEB"}
+  - key: orion
+    sort: 1
+    name: {en: "ORION", ko: "오리온"}
+    milestones:
+      - {object: "SOL-SEDNA", t_min: 35}  # Sedna, 35m
+      - {object: "SC-PIONEER-10", t_min: 40}  # Pioneer 10, 40m
+      - {object: "HIP 32349", t_min: 50}  # Sirius, 50m
+      - {object: "HIP 37279", t_min: 60}  # Procyon, 1h00
+      - {object: "HIP 21421", t_min: 190}  # Aldebaran, 3h10
+      - {object: "HIP 25336", t_min: 470}  # Bellatrix, 7h50
+      - {object: "HIP 27989", t_min: 790}  # Betelgeuse, 13h10
+      - {object: "HIP 24436", t_min: 1070}  # Rigel, 17h50
+      - {object: "HIP 25930", t_min: 1335}  # Mintaka, 22h15
+      - {object: "NGC 1976", t_min: 1440}  # Orion Nebula, 24h00
+      - {object: "B 33", t_min: 1470}  # Horsehead Nebula, 24h30
+      - {object: "NGC 2237", t_min: 5070}  # Rosette Nebula, 84h30
+      - {object: "NGC 1952", t_min: 6250}  # Crab Nebula, 104h10
+      - {object: "NGC 1904", t_min: 33000}  # M79, 550h00
+      - {object: "NGC 1399", t_min: 270000}  # Fornax Cluster, 4500h00
+    regions:
+      - {from_min: 30, key: "OUTER SOLAR SYSTEM"}
+      - {from_min: 50, key: "LOCAL BUBBLE"}
+      - {from_min: 530, key: "GOULD BELT"}
+      - {from_min: 1440, key: "ORION ARM"}
+      - {from_min: 6000, key: "PERSEUS ARM"}
+      - {from_min: 18000, key: "HALO"}
+      - {from_min: 60000, key: "LOCAL GROUP"}
+      - {from_min: 180000, key: "VIRGO SUPERCLUSTER"}
+      - {from_min: 420000, key: "COSMIC WEB"}
+  - key: sagittarius
+    sort: 2
+    name: {en: "SAGITTARIUS", ko: "궁수"}
+    milestones:
+      - {object: "SC-NEW-HORIZONS", t_min: 35}  # New Horizons, 35m
+      - {object: "SC-PIONEER-11", t_min: 40}  # Pioneer 11, 40m
+      - {object: "SC-VOYAGER-1", t_min: 45}  # Voyager 1, 45m
+      - {object: "HIP 87937", t_min: 50}  # Barnard's Star, 50m
+      - {object: "HIP 88601", t_min: 95}  # 70 Ophiuchi, 1h35
+      - {object: "HIP 84012", t_min: 260}  # Sabik, 4h20
+      - {object: "HIP 80763", t_min: 810}  # Antares, 13h30
+      - {object: "NGC 6475", t_min: 1275}  # Ptolemy Cluster, 21h15
+      - {object: "NGC 6523", t_min: 3915}  # Lagoon Nebula, 65h15
+      - {object: "NGC 6514", t_min: 4090}  # Trifid Nebula, 68h10
+      - {object: "NGC 6618", t_min: 5140}  # Omega Nebula, 85h40
+      - {object: "NGC 6611", t_min: 5315}  # Eagle Nebula, 88h35
+      - {object: "NGC 6656", t_min: 12000}  # M22, 200h00
+      - {object: "Sgr A*", t_min: 36000}  # Sagittarius A*, 600h00
+      - {object: "NGC 6715", t_min: 63000}  # M54, 1050h00
+      - {object: "NGC 6822", t_min: 150000}  # Barnard's Galaxy, 2500h00
+    regions:
+      - {from_min: 30, key: "OUTER SOLAR SYSTEM"}
+      - {from_min: 50, key: "LOCAL BUBBLE"}
+      - {from_min: 555, key: "GOULD BELT"}
+      - {from_min: 1440, key: "ORION ARM"}
+      - {from_min: 3000, key: "SAGITTARIUS ARM"}
+      - {from_min: 18000, key: "GALACTIC BULGE"}
+      - {from_min: 42000, key: "HALO"}
+      - {from_min: 90000, key: "LOCAL GROUP"}
+      - {from_min: 180000, key: "VIRGO SUPERCLUSTER"}
+      - {from_min: 420000, key: "COSMIC WEB"}
+  - key: andromeda
+    sort: 3
+    name: {en: "ANDROMEDA", ko: "안드로메다"}
+    milestones:
+      - {object: "SOL-ERIS", t_min: 40}  # Eris, 40m
+      - {object: "Ross 248", t_min: 50}  # Ross 248, 50m
+      - {object: "HIP 1475", t_min: 55}  # Groombridge 34, 55m
+      - {object: "HIP 4436", t_min: 290}  # Mu Andromedae, 4h50
+      - {object: "HIP 5447", t_min: 375}  # Mirach, 6h15
+      - {object: "HIP 9640", t_min: 595}  # Almach, 9h55
+      - {object: "NGC 752", t_min: 1440}  # NGC 752, 24h00
+      - {object: "NGC 224", t_min: 120000}  # Andromeda Galaxy, 2000h00
+      - {object: "NGC 221", t_min: 123000}  # M32, 2050h00
+      - {object: "NGC 205", t_min: 126000}  # M110, 2100h00
+      - {object: "NGC 598", t_min: 132000}  # Triangulum Galaxy, 2200h00
+    regions:
+      - {from_min: 30, key: "OUTER SOLAR SYSTEM"}
+      - {from_min: 50, key: "LOCAL BUBBLE"}
+      - {from_min: 1000, key: "ORION ARM"}
+      - {from_min: 3000, key: "HALO"}
+      - {from_min: 90000, key: "LOCAL GROUP"}
+      - {from_min: 180000, key: "VIRGO SUPERCLUSTER"}
+      - {from_min: 420000, key: "COSMIC WEB"}
