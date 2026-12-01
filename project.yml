@@ -1,0 +1,35 @@
+name: Odyssey
+options:
+  bundleIdPrefix: com.yulmu
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  OdysseyKit:
+    path: Packages/OdysseyKit
+targets:
+  Odyssey:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        type: syncedFolder
+    dependencies:
+      - package: OdysseyKit
+        product: OdysseyFeatures
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yulmu.odyssey
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Odyssey
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone: YES
+        CODE_SIGN_STYLE: Automatic
