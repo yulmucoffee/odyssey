@@ -3,6 +3,7 @@ import GRDB
 import OdysseyCore
 import Testing
 @testable import OdysseyCelestial
+import OdysseyEphemeris
 
 private let minute = 60
 private let hour = 3_600
@@ -336,6 +337,25 @@ struct VoyageContractTests {
         #expect(store.dock(course: "orion", elapsed: 58 * 60)?.objectKey == "ORI 6")
         #expect(store.dock(course: "orion", elapsed: 58 * 60, targetSeconds: 45 * minute)?.objectKey == "ORI 3")
         #expect(store.dock(course: "orion", elapsed: 58 * 60)?.ordinal == 8 + 6)
+    }
+
+    @Test func tourBodiesSitWhereTheyReallyAre() {
+        let date = ISO8601DateFormatter().date(from: "2026-12-01T00:00:00Z")!
+        let route = store.route(course: "orion", upToTargetSeconds: 37 * minute, at: date)
+        for (wp, body) in zip(route.prefix(9), SolarBody.allCases) {
+            let p = Ephemeris.position(of: body, at: date)
+            #expect(wp.ra == p.ra && wp.dec == p.dec && wp.distanceLy == p.distanceLy, "\(body)")
+        }
+        // Saturn on 2026-12-01: RA ≈ 8.0°, Dec ≈ +0.7°, 8.9 AU.
+        let saturn = route[SolarBody.saturn.rawValue]
+        #expect(abs(saturn.ra - 8.05) < 0.3 && abs(saturn.dec - 0.66) < 0.3)
+        #expect(abs(saturn.distanceLy * Ephemeris.auPerLightYear - 8.895) < 0.02)
+        // Grid waypoints keep their catalogue position.
+        #expect(route.last == store.route(course: "orion", upToTargetSeconds: 37 * minute).last)
+        // The sky moves with the date.
+        let later = store.destination(course: "orion", targetSeconds: 5 * minute, at: date.addingTimeInterval(86_400))
+        #expect(abs(later.ra - route[0].ra) > 5)
+        #expect(store.dock(course: "orion", elapsed: 6 * 60, at: date)?.ra == route[0].ra)
     }
 
     @Test func regionLabels() {
