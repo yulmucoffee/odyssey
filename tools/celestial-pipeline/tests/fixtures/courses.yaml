@@ -1,0 +1,12 @@
+courses:
+  - key: centaurus
+    sort: 0
+    name: {en: CENTAURUS, ko: 켄타우루스}
+    milestones:
+      - {object: SC-VOYAGER-2, t_min: 35}
+      - {object: HIP 70890, t_min: 50}
+      - {object: HIP 68702, t_min: 900}
+      - {object: NGC 5139, t_min: 18000}
+    regions:
+      - {from_min: 30, key: OUTER SOLAR SYSTEM}
+      - {from_min: 50, key: LOCAL BUBBLE}

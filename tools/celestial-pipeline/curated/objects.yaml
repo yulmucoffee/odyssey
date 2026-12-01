@@ -1,0 +1,3675 @@
+# Odyssey curated celestial objects (hand-checked).
+# Coordinates: J2000/ICRS degrees. Star positions and V mags taken from HYG v4.1 (by HIP);
+# deep-sky positions, sizes and mags from OpenNGC. Distances are literature values (approximate).
+# Keys: "HIP n" for Hipparcos stars, "NGC n"/"IC n" for deep-sky objects, SOL-/SC- for the Solar System.
+objects:
+
+  # --- Solar system tour bodies (positions from ephemerides at runtime; dist_au = semi-major axis) ---
+  - key: "SOL-MOON"
+    kind: moon
+    name: {en: "Moon", ko: "달"}
+    dist_au: 0.00257
+    dist_ref: "mean Earth–Moon distance"
+    famous: 3
+    desc:
+      en: "Earth's only natural satellite, about 384,400 km away."
+      ko: "지구의 유일한 자연 위성으로, 약 38만 4,400 km 떨어져 있습니다."
+  - key: "SOL-MERCURY"
+    kind: planet
+    name: {en: "Mercury", ko: "수성"}
+    dist_au: 0.387
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "The smallest planet and the closest to the Sun."
+      ko: "태양에 가장 가까운, 가장 작은 행성입니다."
+  - key: "SOL-VENUS"
+    kind: planet
+    name: {en: "Venus", ko: "금성"}
+    dist_au: 0.723
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "Wrapped in thick clouds of sulfuric acid; its surface is hotter than Mercury's."
+      ko: "황산 구름에 덮여 있으며, 표면은 수성보다도 뜨겁습니다."
+  - key: "SOL-MARS"
+    kind: planet
+    name: {en: "Mars", ko: "화성"}
+    dist_au: 1.524
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "A cold desert world with the tallest volcano in the Solar System, Olympus Mons."
+      ko: "태양계에서 가장 높은 화산 올림푸스 산이 있는 차가운 사막 행성입니다."
+  - key: "SOL-JUPITER"
+    kind: planet
+    name: {en: "Jupiter", ko: "목성"}
+    dist_au: 5.203
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "The largest planet, a gas giant with the Great Red Spot and four large Galilean moons."
+      ko: "대적점과 네 개의 갈릴레이 위성을 거느린 가장 큰 가스 행성입니다."
+  - key: "SOL-SATURN"
+    kind: planet
+    name: {en: "Saturn", ko: "토성"}
+    dist_au: 9.537
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "A gas giant circled by bright rings of ice and rock."
+      ko: "얼음과 암석으로 된 밝은 고리를 두른 가스 행성입니다."
+  - key: "SOL-URANUS"
+    kind: planet
+    name: {en: "Uranus", ko: "천왕성"}
+    dist_au: 19.19
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "An ice giant that rolls around the Sun on its side."
+      ko: "옆으로 누운 채 태양을 도는 얼음 거인입니다."
+  - key: "SOL-NEPTUNE"
+    kind: planet
+    name: {en: "Neptune", ko: "해왕성"}
+    dist_au: 30.07
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "The outermost planet, with the fastest winds measured in the Solar System."
+      ko: "가장 바깥 행성으로, 태양계에서 가장 빠른 바람이 붑니다."
+  - key: "SOL-PLUTO"
+    kind: dwarf
+    name: {en: "Pluto", ko: "명왕성"}
+    dist_au: 39.48
+    dist_ref: "semi-major axis"
+    famous: 3
+    desc:
+      en: "A dwarf planet of the Kuiper Belt with a heart-shaped nitrogen-ice plain."
+      ko: "하트 모양의 질소 얼음 평원이 있는 카이퍼 벨트의 왜행성입니다."
+  - key: "SOL-CHARON"
+    kind: moon
+    name: {en: "Charon", ko: "카론"}
+    dist_au: 39.48
+    dist_ref: "orbits Pluto"
+    famous: 2
+    desc:
+      en: "Pluto's largest moon, so large that the pair orbit a point between them."
+      ko: "명왕성의 가장 큰 위성으로, 둘은 그 사이의 한 점을 함께 돕니다."
+
+  # --- Outer Solar System: TNOs and spacecraft (approximate RA/Dec and heliocentric distance, Dec 2026) ---
+  - key: "SOL-ERIS"
+    kind: dwarf
+    name: {en: "Eris", ko: "에리스"}
+    ra: 25.9
+    dec: -1.4
+    dist_au: 95.9
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 2
+    desc:
+      en: "A dwarf planet nearly as large as Pluto, near the far end of its 560-year orbit."
+      ko: "명왕성과 거의 같은 크기의 왜행성으로, 559년 주기 궤도의 먼 끝 부근에 있습니다."
+  - key: "SOL-MAKEMAKE"
+    kind: dwarf
+    name: {en: "Makemake", ko: "마케마케"}
+    ra: 202.0
+    dec: 22.5
+    dist_au: 52.6
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 2
+    desc:
+      en: "A reddish dwarf planet of the Kuiper Belt, with one small known moon."
+      ko: "작은 위성 하나를 거느린 붉은빛의 카이퍼 벨트 왜행성입니다."
+  - key: "SOL-HAUMEA"
+    kind: dwarf
+    name: {en: "Haumea", ko: "하우메아"}
+    ra: 215.0
+    dec: 16.0
+    dist_au: 50.2
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 2
+    desc:
+      en: "A fast-spinning, egg-shaped dwarf planet with a thin ring."
+      ko: "빠르게 자전하는 달걀 모양의 왜행성으로, 가는 고리가 있습니다."
+  - key: "SOL-SEDNA"
+    kind: dwarf
+    name: {en: "Sedna", ko: "세드나"}
+    ra: 61.0
+    dec: 9.0
+    dist_au: 83.0
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 2
+    desc:
+      en: "A distant world on an 11,000-year orbit that reaches far beyond the Kuiper Belt."
+      ko: "카이퍼 벨트 훨씬 너머까지 뻗는 약 1만 1천 년 주기 궤도를 도는 천체입니다."
+  - key: "SOL-GONGGONG"
+    kind: dwarf
+    name: {en: "Gonggong", ko: "공공"}
+    ra: 341.5
+    dec: -3.5
+    dist_au: 89.0
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 1
+    desc:
+      en: "One of the largest trans-Neptunian objects, red in colour, with a small moon named Xiangliu."
+      ko: "가장 큰 해왕성 바깥 천체 가운데 하나로 붉은빛을 띠며, 작은 위성 샹류가 있습니다."
+  - key: "SOL-QUAOAR"
+    kind: dwarf
+    name: {en: "Quaoar", ko: "콰오아"}
+    ra: 278.0
+    dec: -15.5
+    dist_au: 43.4
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 1
+    desc:
+      en: "A Kuiper Belt world with a ring that lies unusually far from its surface."
+      ko: "표면에서 유난히 멀리 떨어진 고리를 가진 카이퍼 벨트 천체입니다."
+  - key: "SOL-ORCUS"
+    kind: dwarf
+    name: {en: "Orcus", ko: "오르쿠스"}
+    ra: 153.0
+    dec: -13.0
+    dist_au: 47.5
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 1
+    desc:
+      en: "A plutino that shares Neptune's 2:3 resonance with Pluto, on the opposite side of its orbit."
+      ko: "명왕성과 같은 해왕성 2:3 공명 궤도를 반대편에서 도는 천체입니다."
+  - key: "SOL-ARROKOTH"
+    kind: dwarf
+    name: {en: "Arrokoth", ko: "아로코스"}
+    ra: 290.0
+    dec: -20.5
+    dist_au: 45.3
+    dist_ref: "JPL SBDB, heliocentric ≈2026"
+    famous: 2
+    desc:
+      en: "A two-lobed primordial body that New Horizons flew past on 1 January 2019."
+      ko: "2019년 1월 1일 뉴허라이즌스가 스쳐 지나간, 두 덩어리가 붙은 원시 천체입니다."
+  - key: "SC-VOYAGER-1"
+    kind: spacecraft
+    name: {en: "Voyager 1", ko: "보이저 1호"}
+    ra: 258.5
+    dec: 12.0
+    dist_au: 173
+    dist_ref: "NASA/JPL, ≈ Dec 2026"
+    famous: 3
+    desc:
+      en: "Launched in 1977, the most distant human-made object, now in interstellar space."
+      ko: "1977년 발사된, 인류가 만든 가장 먼 물체로 지금은 성간 공간을 날고 있습니다."
+  - key: "SC-VOYAGER-2"
+    kind: spacecraft
+    name: {en: "Voyager 2", ko: "보이저 2호"}
+    ra: 300.5
+    dec: -60.5
+    dist_au: 143
+    dist_ref: "NASA/JPL, ≈ Dec 2026"
+    famous: 3
+    desc:
+      en: "The only spacecraft to have visited Uranus and Neptune, now heading south past Pavo."
+      ko: "천왕성과 해왕성을 방문한 유일한 탐사선으로, 지금은 공작자리 쪽 남쪽으로 향합니다."
+  - key: "SC-PIONEER-10"
+    kind: spacecraft
+    name: {en: "Pioneer 10", ko: "파이어니어 10호"}
+    ra: 77.3
+    dec: 25.9
+    dist_au: 142
+    dist_ref: "NASA, extrapolated ≈ Dec 2026"
+    famous: 2
+    desc:
+      en: "The first probe to cross the asteroid belt and fly past Jupiter; it drifts toward Aldebaran."
+      ko: "소행성대를 처음 건너 목성을 지난 탐사선으로, 알데바란 쪽으로 나아가고 있습니다."
+  - key: "SC-PIONEER-11"
+    kind: spacecraft
+    name: {en: "Pioneer 11", ko: "파이어니어 11호"}
+    ra: 283.5
+    dec: -8.4
+    dist_au: 122
+    dist_ref: "NASA, extrapolated ≈ Dec 2026"
+    famous: 2
+    desc:
+      en: "The first spacecraft to visit Saturn; it now coasts toward the constellation Aquila."
+      ko: "토성을 처음 방문한 탐사선으로, 지금은 독수리자리 쪽으로 날아가고 있습니다."
+  - key: "SC-NEW-HORIZONS"
+    kind: spacecraft
+    name: {en: "New Horizons", ko: "뉴허라이즌스"}
+    ra: 297.5
+    dec: -20.4
+    dist_au: 67
+    dist_ref: "NASA/JHUAPL, ≈ Dec 2026"
+    famous: 3
+    desc:
+      en: "Flew past Pluto in 2015 and Arrokoth in 2019; it now crosses the Kuiper Belt toward Sagittarius."
+      ko: "2015년 명왕성, 2019년 아로코스를 지났고, 지금은 궁수자리 방향으로 카이퍼 벨트를 가로지릅니다."
+
+  # --- Centaurus course direction (Centaurus, Crux, Lupus, Carina, Musca, Circinus, Ara, Norma) ---
+  - key: "HIP 70890"
+    kind: star
+    name: {en: "Proxima Centauri", ko: "프록시마 센타우리"}
+    ra: 217.43977
+    dec: -62.67948
+    dist_ly: 4.2465
+    dist_ref: "Gaia DR3 parallax"
+    famous: 3
+    vmag: 11.01
+    desc:
+      en: "The nearest star to the Sun, a small red dwarf with at least one Earth-sized planet."
+      ko: "태양에서 가장 가까운 별로, 지구 크기의 행성을 거느린 작은 적색 왜성입니다."
+  - key: "HIP 71683"
+    kind: star
+    name: {en: "Alpha Centauri A", ko: "알파 센타우리 A"}
+    ra: 219.91147
+    dec: -60.83398
+    dist_ly: 4.37
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: -0.01
+    desc:
+      en: "A Sun-like star, the brighter half of the nearest star system to us."
+      ko: "태양을 닮은 별로, 가장 가까운 항성계의 더 밝은 쪽입니다."
+  - key: "HIP 71681"
+    kind: star
+    name: {en: "Alpha Centauri B", ko: "알파 센타우리 B"}
+    ra: 219.90519
+    dec: -60.8383
+    dist_ly: 4.37
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.35
+    desc:
+      en: "A slightly cooler orange companion that circles Alpha Centauri A every 80 years."
+      ko: "알파 센타우리 A를 80년마다 도는 조금 더 차가운 주황색 동반성입니다."
+  - key: "Luhman 16"
+    kind: star
+    name: {en: "Luhman 16", ko: "루먼 16"}
+    ra: 162.3289
+    dec: -53.3194
+    dist_ly: 6.5
+    dist_ref: "Luhman 2013, parallax"
+    famous: 2
+    desc:
+      en: "The nearest pair of brown dwarfs, discovered only in 2013."
+      ko: "가장 가까운 갈색 왜성 쌍으로, 2013년에야 발견되었습니다."
+  - key: "SCR J1845-6357"
+    kind: star
+    name: {en: "SCR J1845-6357", ko: "SCR J1845-6357"}
+    ra: 281.275
+    dec: -63.9606
+    dist_ly: 13.1
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    desc:
+      en: "A faint red dwarf with a cold brown-dwarf companion, found in a 2004 survey."
+      ko: "2004년 탐사에서 발견된 희미한 적색 왜성으로, 차가운 갈색 왜성 동반자가 있습니다."
+  - key: "HIP 85523"
+    kind: star
+    name: {en: "Gliese 674", ko: "글리제 674"}
+    ra: 262.1658
+    dec: -46.89519
+    dist_ly: 14.8
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 9.38
+    desc:
+      en: "A red dwarf in Ara with a Neptune-mass planet on a 4.7-day orbit."
+      ko: "제단자리의 적색 왜성으로, 4.7일 주기로 도는 해왕성 질량 행성이 있습니다."
+  - key: "HIP 86214"
+    kind: star
+    name: {en: "Gliese 682", ko: "글리제 682"}
+    ra: 264.26594
+    dec: -44.31921
+    dist_ly: 16.3
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 10.94
+    desc:
+      en: "A quiet red dwarf near the Scorpius–Ara border."
+      ko: "전갈자리와 제단자리 경계 부근의 조용한 적색 왜성입니다."
+  - key: "HIP 108870"
+    kind: star
+    name: {en: "Epsilon Indi", ko: "인디언자리 엡실론"}
+    ra: 330.83229
+    dec: -56.78598
+    dist_ly: 11.87
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 4.69
+    desc:
+      en: "An orange dwarf with a pair of brown dwarfs and a giant planet imaged by JWST."
+      ko: "주황색 왜성으로, 갈색 왜성 한 쌍과 JWST가 직접 촬영한 거대 행성이 있습니다."
+  - key: "HIP 99240"
+    kind: star
+    name: {en: "Delta Pavonis", ko: "공작자리 델타"}
+    ra: 302.17736
+    dec: -66.18207
+    dist_ly: 19.9
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.55
+    desc:
+      en: "One of the nearest stars that closely resembles the Sun in age and composition."
+      ko: "나이와 성분이 태양과 매우 닮은 가장 가까운 별 가운데 하나입니다."
+  - key: "HIP 77952"
+    kind: star
+    name: {en: "Beta Trianguli Australis", ko: "남쪽삼각형자리 베타"}
+    ra: 238.78625
+    dec: -63.43073
+    dist_ly: 40.4
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.83
+    desc:
+      en: "A white star with a dusty debris disc, near the southern Milky Way."
+      ko: "먼지 원반을 두른 흰색 별로, 남쪽 은하수 가까이에 있습니다."
+  - key: "HIP 71908"
+    kind: star
+    name: {en: "Alpha Circini", ko: "컴퍼스자리 알파"}
+    ra: 220.62738
+    dec: -64.97514
+    dist_ly: 54
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.18
+    desc:
+      en: "A rapidly oscillating star that pulsates every 6.8 minutes, just beside Alpha Centauri on the sky."
+      ko: "6.8분마다 맥동하는 별로, 하늘에서 알파 센타우리 바로 옆에 있습니다."
+  - key: "HIP 68933"
+    kind: star
+    name: {en: "Menkent", ko: "멘켄트"}
+    ra: 211.67093
+    dec: -36.36995
+    dist_ly: 58.8
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.06
+    desc:
+      en: "An orange giant, the second-brightest star of Centaurus."
+      ko: "센타우루스자리에서 두 번째로 밝은 주황색 거성입니다."
+  - key: "HIP 65109"
+    kind: star
+    name: {en: "Iota Centauri", ko: "센타우루스자리 이오타"}
+    ra: 200.14944
+    dec: -36.71229
+    dist_ly: 59
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.75
+    desc:
+      en: "A white main-sequence star in the northern part of Centaurus."
+      ko: "센타우루스자리 북쪽에 있는 흰색 주계열성입니다."
+  - key: "HIP 61084"
+    kind: star
+    name: {en: "Gacrux", ko: "가크룩스"}
+    ra: 187.79144
+    dec: -57.11321
+    dist_ly: 88.6
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.59
+    desc:
+      en: "The red giant at the top of the Southern Cross."
+      ko: "남십자 맨 위에 있는 적색 거성입니다."
+  - key: "HIP 45238"
+    kind: star
+    name: {en: "Miaplacidus", ko: "미아플라키두스"}
+    ra: 138.30061
+    dec: -69.71721
+    dist_ly: 113
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.67
+    desc:
+      en: "The second-brightest star of Carina, a white subgiant."
+      ko: "용골자리에서 두 번째로 밝은 흰색 준거성입니다."
+  - key: "HIP 61932"
+    kind: star
+    name: {en: "Muhlifain", ko: "무흘리파인"}
+    ra: 190.37957
+    dec: -48.95989
+    dist_ly: 130
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.2
+    desc:
+      en: "Gamma Centauri, a close pair of white stars orbiting every 84 years."
+      ko: "센타우루스자리 감마별로, 84년 주기로 서로 도는 흰색 별 쌍입니다."
+  - key: "HIP 53911"
+    kind: star
+    name: {en: "TW Hydrae", ko: "바다뱀자리 TW"}
+    ra: 165.4663
+    dec: -34.70473
+    dist_ly: 196
+    dist_ref: "Gaia DR3 parallax"
+    famous: 2
+    vmag: 10.92
+    desc:
+      en: "The nearest young star with a gas-rich planet-forming disc."
+      ko: "행성을 만드는 가스 원반을 가진 가장 가까운 젊은 별입니다."
+  - key: "HIP 59196"
+    kind: star
+    name: {en: "Delta Centauri", ko: "센타우루스자리 델타"}
+    ra: 182.08965
+    dec: -50.72243
+    dist_ly: 415
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.58
+    desc:
+      en: "A fast-spinning blue star surrounded by a disc of gas."
+      ko: "가스 원반에 둘러싸인 빠르게 자전하는 청색 별입니다."
+  - key: "HIP 85792"
+    kind: star
+    name: {en: "Alpha Arae", ko: "제단자리 알파"}
+    ra: 262.96043
+    dec: -49.87615
+    dist_ly: 270
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.84
+    desc:
+      en: "A rapidly rotating Be star that sheds a disc of gas."
+      ko: "가스 원반을 내뿜는 빠르게 자전하는 Be형 별입니다."
+  - key: "HIP 61585"
+    kind: star
+    name: {en: "Alpha Muscae", ko: "파리자리 알파"}
+    ra: 189.29608
+    dec: -69.13556
+    dist_ly: 315
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.69
+    desc:
+      en: "A blue subgiant, the brightest star in the Fly."
+      ko: "파리자리에서 가장 밝은 청색 준거성입니다."
+  - key: "HIP 60718"
+    kind: star
+    name: {en: "Acrux", ko: "아크룩스"}
+    ra: 186.64966
+    dec: -63.09909
+    dist_ly: 320
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.77
+    desc:
+      en: "The brightest star of the Southern Cross, a multiple system of hot blue stars."
+      ko: "남십자에서 가장 밝은 별로, 뜨거운 청색 별들의 다중성계입니다."
+  - key: "HIP 62434"
+    kind: star
+    name: {en: "Mimosa", ko: "미모사"}
+    ra: 191.93039
+    dec: -59.68876
+    dist_ly: 280
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.25
+    desc:
+      en: "Beta Crucis, a blue giant on the left arm of the Southern Cross."
+      ko: "남십자 왼쪽 팔에 있는 청색 거성입니다."
+  - key: "HIP 59747"
+    kind: star
+    name: {en: "Imai", ko: "이마이"}
+    ra: 183.78641
+    dec: -58.74893
+    dist_ly: 345
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.79
+    desc:
+      en: "Delta Crucis, the faintest of the four main stars of the Southern Cross."
+      ko: "남십자를 이루는 네 별 가운데 가장 어두운 델타별입니다."
+  - key: "HIP 71352"
+    kind: star
+    name: {en: "Eta Centauri", ko: "센타우루스자리 에타"}
+    ra: 218.87679
+    dec: -42.15782
+    dist_ly: 306
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.33
+    desc:
+      en: "A blue Be star in the Scorpius–Centaurus association."
+      ko: "전갈-센타우루스 성협에 속한 청색 Be형 별입니다."
+  - key: "HIP 68002"
+    kind: star
+    name: {en: "Zeta Centauri", ko: "센타우루스자리 제타"}
+    ra: 208.88501
+    dec: -47.28838
+    dist_ly: 382
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.55
+    desc:
+      en: "A blue subgiant in a close binary, part of the Scorpius–Centaurus association."
+      ko: "전갈-센타우루스 성협에 속한 근접 쌍성의 청색 준거성입니다."
+  - key: "HIP 68702"
+    kind: star
+    name: {en: "Hadar", ko: "하다르"}
+    ra: 210.95594
+    dec: -60.37304
+    dist_ly: 390
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.61
+    desc:
+      en: "Beta Centauri, a triple system of blue giants and the pointer star beside Alpha Centauri."
+      ko: "센타우루스자리 베타별로, 알파 센타우리 옆에서 남십자를 가리키는 청색 거성 삼중성입니다."
+  - key: "HIP 66657"
+    kind: star
+    name: {en: "Epsilon Centauri", ko: "센타우루스자리 엡실론"}
+    ra: 204.97194
+    dec: -53.46639
+    dist_ly: 430
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.29
+    desc:
+      en: "A pulsating blue giant of the Beta Cephei type."
+      ko: "세페우스자리 베타형으로 맥동하는 청색 거성입니다."
+  - key: "HIP 82273"
+    kind: star
+    name: {en: "Atria", ko: "아트리아"}
+    ra: 252.16616
+    dec: -69.02772
+    dist_ly: 391
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.91
+    desc:
+      en: "An orange giant, the brightest star of the Southern Triangle."
+      ko: "남쪽삼각형자리에서 가장 밝은 주황색 거성입니다."
+  - key: "HIP 73273"
+    kind: star
+    name: {en: "Beta Lupi", ko: "이리자리 베타"}
+    ra: 224.63305
+    dec: -43.13396
+    dist_ly: 383
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.68
+    desc:
+      en: "A blue giant of the Upper Centaurus–Lupus group."
+      ko: "위센타우루스-이리 성협의 청색 거성입니다."
+  - key: "HIP 71860"
+    kind: star
+    name: {en: "Alpha Lupi", ko: "이리자리 알파"}
+    ra: 220.48235
+    dec: -47.3882
+    dist_ly: 460
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.3
+    desc:
+      en: "The brightest star of Lupus, a pulsating blue giant."
+      ko: "이리자리에서 가장 밝은 맥동 청색 거성입니다."
+  - key: "HIP 41037"
+    kind: star
+    name: {en: "Avior", ko: "아비오르"}
+    ra: 125.62854
+    dec: -59.50948
+    dist_ly: 600
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.86
+    desc:
+      en: "Epsilon Carinae, an orange giant paired with a hot blue companion."
+      ko: "용골자리 엡실론별로, 뜨거운 청색 동반성을 둔 주황색 거성입니다."
+  - key: "HIP 100751"
+    kind: star
+    name: {en: "Peacock", ko: "피콕"}
+    ra: 306.41188
+    dec: -56.73509
+    dist_ly: 180
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 1.94
+    desc:
+      en: "Alpha Pavonis, a blue-white star and the brightest in Pavo."
+      ko: "공작자리 알파별로, 공작자리에서 가장 밝은 청백색 별입니다."
+  - key: "IC 2602"
+    kind: open_cluster
+    name: {en: "Southern Pleiades", ko: "남쪽 플레이아데스"}
+    ra: 160.73946
+    dec: -64.39419
+    dist_ly: 479
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    maj_arcmin: 48.0
+    desc:
+      en: "A bright young cluster around Theta Carinae, visible to the naked eye."
+      ko: "용골자리 세타별을 중심으로 한 밝고 젊은 성단으로, 맨눈으로 보입니다."
+  - key: "IC 2391"
+    kind: open_cluster
+    name: {en: "Omicron Velorum Cluster", ko: "돛자리 오미크론 성단"}
+    ra: 130.13283
+    dec: -53.03547
+    dist_ly: 490
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 2.5
+    maj_arcmin: 29.1
+    desc:
+      en: "A young naked-eye cluster in Vela, about 50 million years old."
+      ko: "약 5천만 살 된 돛자리의 젊은 맨눈 성단입니다."
+  - key: "C 99"
+    kind: dark_nebula
+    name: {en: "Coalsack Nebula", ko: "석탄자루 성운"}
+    ra: 187.82917
+    dec: -63.74333
+    dist_ly: 600
+    dist_ref: "Gaia DR2 dust extinction (≈180 pc)"
+    famous: 2
+    maj_arcmin: 420
+    desc:
+      en: "The darkest patch of the southern Milky Way, a dust cloud beside the Southern Cross."
+      ko: "남십자 옆의 먼지 구름으로, 남쪽 은하수에서 가장 어두운 곳입니다."
+  - key: "Vela SNR"
+    kind: snr
+    name: {en: "Vela Supernova Remnant", ko: "돛자리 초신성 잔해"}
+    ra: 128.5
+    dec: -45.8
+    dist_ly: 800
+    dist_ref: "Dodson et al. 2003 (≈290 pc)"
+    famous: 2
+    maj_arcmin: 480
+    desc:
+      en: "Glowing shreds of a star that exploded about 11,000 years ago; a pulsar spins at its heart."
+      ko: "약 1만 1천 년 전 폭발한 별의 잔해로, 중심에는 펄서가 돌고 있습니다."
+  - key: "NGC 2516"
+    kind: open_cluster
+    name: {en: "Southern Beehive", ko: "남쪽 벌집 성단"}
+    ra: 119.52942
+    dec: -60.75347
+    dist_ly: 1340
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 3.8
+    maj_arcmin: 24.3
+    desc:
+      en: "A rich naked-eye cluster in Carina."
+      ko: "용골자리의 풍부한 맨눈 성단입니다."
+  - key: "NGC 3532"
+    kind: open_cluster
+    name: {en: "Wishing Well Cluster", ko: "소원의 우물 성단"}
+    ra: 166.44925
+    dec: -58.7705
+    dist_ly: 1590
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 3.0
+    maj_arcmin: 12.0
+    desc:
+      en: "A large cluster in Carina whose stars glitter like coins in a well."
+      ko: "별들이 우물 속 동전처럼 반짝이는 용골자리의 큰 성단입니다."
+  - key: "NGC 6124"
+    kind: open_cluster
+    name: {en: "NGC 6124", ko: "NGC 6124"}
+    ra: 246.33358
+    dec: -40.65369
+    dist_ly: 1670
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.8
+    maj_arcmin: 13.5
+    desc:
+      en: "A loose open cluster in Scorpius."
+      ko: "전갈자리의 성긴 산개성단입니다."
+  - key: "NGC 5189"
+    kind: planetary_nebula
+    name: {en: "Spiral Planetary Nebula", ko: "나선 행성상성운"}
+    ra: 203.38712
+    dec: -65.97406
+    dist_ly: 1780
+    dist_ref: "Gaia DR2 central-star parallax"
+    famous: 1
+    vmag: 14.5
+    maj_arcmin: 2.33
+    desc:
+      en: "A planetary nebula in Musca with twisted, S-shaped shells."
+      ko: "파리자리의 행성상성운으로, S자로 꼬인 껍질을 가졌습니다."
+  - key: "NGC 3132"
+    kind: planetary_nebula
+    name: {en: "Eight-Burst Nebula", ko: "남쪽 고리 성운"}
+    ra: 151.75721
+    dec: -40.43658
+    dist_ly: 2000
+    dist_ref: "Gaia DR3 central-star parallax"
+    famous: 2
+    vmag: 9.2
+    maj_arcmin: 0.5
+    desc:
+      en: "The Southern Ring, a planetary nebula imaged in detail by JWST in 2022."
+      ko: "2022년 JWST가 자세히 촬영한 행성상성운으로, 남쪽 고리 성운이라고도 합니다."
+  - key: "NGC 5460"
+    kind: open_cluster
+    name: {en: "NGC 5460", ko: "NGC 5460"}
+    ra: 211.86588
+    dec: -48.34253
+    dist_ly: 2200
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.6
+    maj_arcmin: 13.2
+    desc:
+      en: "A scattered open cluster in Centaurus, on the way toward Omega Centauri."
+      ko: "오메가 센타우리로 가는 길목에 있는 센타우루스자리의 성긴 산개성단입니다."
+  - key: "NGC 5662"
+    kind: open_cluster
+    name: {en: "NGC 5662", ko: "NGC 5662"}
+    ra: 218.90658
+    dec: -56.61808
+    dist_ly: 2500
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.5
+    maj_arcmin: 8.1
+    desc:
+      en: "An open cluster in Centaurus that holds the Cepheid V Centauri."
+      ko: "세페이드 변광성 센타우루스자리 V를 품은 산개성단입니다."
+  - key: "NGC 5822"
+    kind: open_cluster
+    name: {en: "NGC 5822", ko: "NGC 5822"}
+    ra: 226.08854
+    dec: -54.39642
+    dist_ly: 2680
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.5
+    maj_arcmin: 18.0
+    desc:
+      en: "A large, old open cluster in Lupus."
+      ko: "이리자리의 크고 오래된 산개성단입니다."
+  - key: "NGC 6025"
+    kind: open_cluster
+    name: {en: "NGC 6025", ko: "NGC 6025"}
+    ra: 240.82413
+    dec: -60.43136
+    dist_ly: 2700
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.1
+    maj_arcmin: 11.4
+    desc:
+      en: "A bright open cluster in the Southern Triangle."
+      ko: "남쪽삼각형자리의 밝은 산개성단입니다."
+  - key: "IC 4651"
+    kind: open_cluster
+    name: {en: "IC 4651", ko: "IC 4651"}
+    ra: 261.20475
+    dec: -49.93825
+    dist_ly: 2900
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.9
+    maj_arcmin: 9.6
+    desc:
+      en: "A compact, two-billion-year-old cluster in Ara."
+      ko: "약 20억 살 된 제단자리의 촘촘한 성단입니다."
+  - key: "NGC 6087"
+    kind: open_cluster
+    name: {en: "NGC 6087", ko: "NGC 6087"}
+    ra: 244.71075
+    dec: -57.93458
+    dist_ly: 3000
+    dist_ref: "Cepheid S Normae"
+    famous: 1
+    vmag: 5.4
+    maj_arcmin: 10.2
+    desc:
+      en: "A cluster in Norma built around the Cepheid variable S Normae."
+      ko: "세페이드 변광성 직각자자리 S를 중심으로 한 직각자자리의 성단입니다."
+  - key: "NGC 3114"
+    kind: open_cluster
+    name: {en: "NGC 3114", ko: "NGC 3114"}
+    ra: 150.62321
+    dec: -60.13053
+    dist_ly: 3000
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.2
+    maj_arcmin: 12.3
+    desc:
+      en: "A rich open cluster in the Milky Way of Carina."
+      ko: "용골자리 은하수 속의 풍부한 산개성단입니다."
+  - key: "NGC 6193"
+    kind: open_cluster
+    name: {en: "NGC 6193", ko: "NGC 6193"}
+    ra: 250.33429
+    dec: -48.76253
+    dist_ly: 3700
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    maj_arcmin: 8.1
+    desc:
+      en: "A young cluster that lights the Dragons of Ara nebula NGC 6188."
+      ko: "제단자리의 '용' 성운 NGC 6188을 밝히는 젊은 성단입니다."
+  - key: "NGC 5316"
+    kind: open_cluster
+    name: {en: "NGC 5316", ko: "NGC 5316"}
+    ra: 208.48842
+    dec: -61.86911
+    dist_ly: 3900
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.0
+    maj_arcmin: 9.9
+    desc:
+      en: "An open cluster in the rich star fields of southern Centaurus."
+      ko: "센타우루스자리 남쪽의 별밭에 있는 산개성단입니다."
+  - key: "NGC 3918"
+    kind: planetary_nebula
+    name: {en: "Blue Planetary", ko: "파란 행성상성운"}
+    ra: 177.57479
+    dec: -57.18233
+    dist_ly: 4900
+    dist_ref: "literature (≈1.5 kpc)"
+    famous: 1
+    vmag: 8.1
+    maj_arcmin: 0.32
+    desc:
+      en: "A vivid blue planetary nebula in Centaurus, about the apparent size of Uranus."
+      ko: "천왕성만 한 겉보기 크기의 선명한 파란 행성상성운입니다."
+  - key: "NGC 3766"
+    kind: open_cluster
+    name: {en: "Pearl Cluster", ko: "진주 성단"}
+    ra: 174.05996
+    dec: -61.60517
+    dist_ly: 5700
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.3
+    maj_arcmin: 6.9
+    desc:
+      en: "A rich young cluster in Centaurus, full of blue and red supergiants."
+      ko: "청색과 적색 초거성이 가득한 센타우루스자리의 풍부하고 젊은 성단입니다."
+  - key: "NGC 4755"
+    kind: open_cluster
+    name: {en: "Jewel Box", ko: "보석상자 성단"}
+    ra: 193.4045
+    dec: -60.35631
+    dist_ly: 6400
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    maj_arcmin: 7.8
+    desc:
+      en: "A bright young cluster near Mimosa, with one red supergiant among blue gems."
+      ko: "미모사 근처의 밝고 젊은 성단으로, 푸른 별들 사이에 붉은 초거성 하나가 있습니다."
+  - key: "IC 2944"
+    kind: emission_nebula
+    name: {en: "Running Chicken Nebula", ko: "달리는 닭 성운"}
+    ra: 173.94554
+    dec: -63.01983
+    dist_ly: 6500
+    dist_ref: "literature (≈2 kpc)"
+    famous: 1
+    vmag: 4.5
+    maj_arcmin: 7.2
+    desc:
+      en: "A star-forming nebula in Centaurus dotted with small dark globules."
+      ko: "작은 어두운 구상체가 박혀 있는 센타우루스자리의 별 탄생 성운입니다."
+  - key: "HD 93308"
+    kind: star
+    name: {en: "Eta Carinae", ko: "용골자리 에타"}
+    ra: 161.265
+    dec: -59.68417
+    dist_ly: 7500
+    dist_ref: "Smith 2006 (2.3 kpc)"
+    famous: 3
+    vmag: 6.21
+    desc:
+      en: "A massive, unstable binary that erupted in the 1840s and briefly became the second-brightest star."
+      ko: "1840년대에 대폭발을 일으켜 한때 밤하늘에서 두 번째로 밝아졌던 거대하고 불안정한 쌍성입니다."
+  - key: "NGC 3372"
+    kind: emission_nebula
+    name: {en: "Carina Nebula", ko: "용골자리 성운"}
+    ra: 161.28554
+    dec: -59.86669
+    dist_ly: 7500
+    dist_ref: "Smith 2006 (2.3 kpc)"
+    famous: 3
+    vmag: 3.0
+    maj_arcmin: 120.0
+    desc:
+      en: "One of the largest star-forming regions in the Milky Way, lit by Eta Carinae."
+      ko: "용골자리 에타가 비추는, 우리 은하에서 가장 큰 별 탄생 지역 가운데 하나입니다."
+  - key: "NGC 6397"
+    kind: globular_cluster
+    name: {en: "NGC 6397", ko: "NGC 6397"}
+    ra: 265.17233
+    dec: -53.67369
+    dist_ly: 7800
+    dist_ref: "Baumgardt & Vasiliev 2021"
+    famous: 1
+    vmag: 5.17
+    maj_arcmin: 15.3
+    desc:
+      en: "One of the two nearest globular clusters, about 13 billion years old."
+      ko: "가장 가까운 두 구상성단 가운데 하나로, 약 130억 살입니다."
+  - key: "GRO J1655-40"
+    kind: black_hole
+    name: {en: "GRO J1655-40", ko: "GRO J1655-40"}
+    ra: 253.5008
+    dec: -39.8458
+    dist_ly: 11000
+    dist_ref: "literature (≈3.2 kpc)"
+    famous: 1
+    desc:
+      en: "A black hole of about six solar masses that strips gas from a companion star and fires jets."
+      ko: "동반성에서 가스를 빨아들이며 제트를 내뿜는 태양 질량 약 6배의 블랙홀입니다."
+  - key: "NGC 3201"
+    kind: globular_cluster
+    name: {en: "NGC 3201", ko: "NGC 3201"}
+    ra: 154.40317
+    dec: -46.41122
+    dist_ly: 15300
+    dist_ref: "Baumgardt & Vasiliev 2021"
+    famous: 1
+    maj_arcmin: 9.6
+    desc:
+      en: "A globular cluster in Vela that orbits the Galaxy backwards."
+      ko: "우리 은하를 거꾸로 도는 돛자리의 구상성단입니다."
+  - key: "NGC 5139"
+    kind: globular_cluster
+    name: {en: "Omega Centauri", ko: "오메가 센타우리"}
+    ra: 201.69121
+    dec: -47.47686
+    dist_ly: 17090
+    dist_ref: "Baumgardt & Vasiliev 2021 (5.24 kpc)"
+    famous: 3
+    vmag: 5.33
+    maj_arcmin: 27.0
+    desc:
+      en: "The largest globular cluster of the Milky Way, about ten million stars, perhaps the core of a lost galaxy."
+      ko: "약 천만 개의 별을 가진 우리 은하 최대의 구상성단으로, 흡수된 은하의 핵일 수도 있습니다."
+  - key: "NGC 5128"
+    kind: galaxy
+    name: {en: "Centaurus A", ko: "켄타우루스자리 A"}
+    ra: 201.36508
+    dec: -43.01911
+    dist_ly: 12400000
+    dist_ref: "Harris et al. 2010 (3.8 Mpc)"
+    famous: 3
+    vmag: 7.22
+    maj_arcmin: 25.88
+    desc:
+      en: "A giant elliptical galaxy crossed by a dark dust lane, with radio jets from its central black hole."
+      ko: "어두운 먼지띠가 가로지르는 거대 타원은하로, 중심 블랙홀에서 전파 제트를 뿜습니다."
+  - key: "NGC 4945"
+    kind: galaxy
+    name: {en: "NGC 4945", ko: "NGC 4945"}
+    ra: 196.3645
+    dec: -49.46822
+    dist_ly: 12100000
+    dist_ref: "TRGB (3.7 Mpc)"
+    famous: 1
+    vmag: 11.86
+    maj_arcmin: 23.33
+    desc:
+      en: "An edge-on spiral galaxy in the Centaurus A group with an active nucleus."
+      ko: "활동성 핵을 가진 켄타우루스자리 A 은하군의 옆모습 나선은하입니다."
+  - key: "ESO 97-13"
+    kind: galaxy
+    name: {en: "Circinus Galaxy", ko: "컴퍼스자리 은하"}
+    ra: 213.29146
+    dec: -65.33922
+    dist_ly: 13000000
+    dist_ref: "Tully-Fisher (4.2 Mpc)"
+    famous: 1
+    vmag: 10.56
+    maj_arcmin: 8.71
+    desc:
+      en: "A nearby Seyfert galaxy hidden behind the dust of the southern Milky Way."
+      ko: "남쪽 은하수의 먼지 뒤에 숨은 가까운 세이퍼트 은하입니다."
+  - key: "NGC 5236"
+    kind: galaxy
+    name: {en: "Southern Pinwheel Galaxy", ko: "남쪽 바람개비 은하"}
+    ra: 204.25396
+    dec: -29.86542
+    dist_ly: 15200000
+    dist_ref: "Cepheids/TRGB (4.66 Mpc)"
+    famous: 2
+    vmag: 7.21
+    maj_arcmin: 13.61
+    desc:
+      en: "M83, a bright barred spiral with many recorded supernovae."
+      ko: "초신성이 여러 번 관측된 밝은 막대나선은하 M83입니다."
+  - key: "NGC 4696"
+    kind: galaxy
+    name: {en: "Centaurus Cluster", ko: "켄타우루스자리 은하단"}
+    ra: 192.20521
+    dec: -41.31083
+    dist_ly: 170000000
+    dist_ref: "Mieske et al. 2005 (≈52 Mpc)"
+    famous: 1
+    vmag: 10.3
+    maj_arcmin: 3.85
+    desc:
+      en: "A rich galaxy cluster in Centaurus, centred on the giant elliptical NGC 4696."
+      ko: "거대 타원은하 NGC 4696을 중심으로 한 켄타우루스자리의 풍부한 은하단입니다."
+
+  # --- Sagittarius course direction (Sagittarius, Scorpius, Ophiuchus, Serpens, Scutum, Aquila) ---
+  - key: "HIP 87937"
+    kind: star
+    name: {en: "Barnard's Star", ko: "바너드별"}
+    ra: 269.45208
+    dec: 4.69339
+    dist_ly: 5.96
+    dist_ref: "Gaia DR3 parallax"
+    famous: 3
+    vmag: 9.54
+    desc:
+      en: "A red dwarf with the fastest motion across our sky, and the nearest single star to the Sun."
+      ko: "우리 하늘에서 가장 빠르게 움직이는 적색 왜성으로, 가장 가까운 단독성입니다."
+  - key: "HIP 92403"
+    kind: star
+    name: {en: "Ross 154", ko: "로스 154"}
+    ra: 282.45553
+    dec: -23.83623
+    dist_ly: 9.69
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 10.37
+    desc:
+      en: "A flaring red dwarf in Sagittarius."
+      ko: "궁수자리의 플레어 적색 왜성입니다."
+  - key: "HIP 84709"
+    kind: star
+    name: {en: "Gliese 667", ko: "글리제 667"}
+    ra: 259.73763
+    dec: -34.98979
+    dist_ly: 23.6
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 5.91
+    desc:
+      en: "A triple star in Scorpius; its faint red dwarf C hosts planets in the habitable zone."
+      ko: "전갈자리의 삼중성으로, 희미한 적색 왜성 C가 생명 가능 지대의 행성을 거느립니다."
+  - key: "HIP 88601"
+    kind: star
+    name: {en: "70 Ophiuchi", ko: "뱀주인자리 70"}
+    ra: 271.3637
+    dec: 2.5001
+    dist_ly: 16.6
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 4.03
+    desc:
+      en: "A pair of orange dwarfs that orbit each other every 88 years."
+      ko: "88년마다 서로 도는 주황색 왜성 쌍입니다."
+  - key: "HIP 84405"
+    kind: star
+    name: {en: "36 Ophiuchi", ko: "뱀주인자리 36"}
+    ra: 258.83754
+    dec: -26.60283
+    dist_ly: 19.5
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 4.33
+    desc:
+      en: "A triple system of orange dwarfs near the Scorpius border."
+      ko: "전갈자리 경계 부근의 주황색 왜성 삼중성입니다."
+  - key: "HIP 97649"
+    kind: star
+    name: {en: "Altair", ko: "알타이르"}
+    ra: 297.69582
+    dec: 8.86832
+    dist_ly: 16.73
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.76
+    desc:
+      en: "A white star spinning so fast that it is flattened at the poles; the Herdboy of the Summer Triangle."
+      ko: "너무 빨리 자전해 납작해진 흰색 별로, 여름의 대삼각형의 견우성입니다."
+  - key: "HIP 74995"
+    kind: star
+    name: {en: "Gliese 581", ko: "글리제 581"}
+    ra: 229.8618
+    dec: -7.72228
+    dist_ly: 20.5
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 10.57
+    desc:
+      en: "A red dwarf in Libra with a system of several known planets."
+      ko: "여러 행성이 알려진 천칭자리의 적색 왜성입니다."
+  - key: "HIP 86032"
+    kind: star
+    name: {en: "Rasalhague", ko: "라스알하게"}
+    ra: 263.73361
+    dec: 12.56003
+    dist_ly: 48.6
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.08
+    desc:
+      en: "The brightest star of Ophiuchus, a fast-rotating white giant."
+      ko: "뱀주인자리에서 가장 밝은, 빠르게 자전하는 흰색 거성입니다."
+  - key: "HIP 82396"
+    kind: star
+    name: {en: "Larawag", ko: "라라왁"}
+    ra: 252.5412
+    dec: -34.29323
+    dist_ly: 63.7
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.29
+    desc:
+      en: "Epsilon Scorpii, an orange giant in the tail of the Scorpion."
+      ko: "전갈 꼬리 부분의 주황색 거성 전갈자리 엡실론입니다."
+  - key: "HIP 90496"
+    kind: star
+    name: {en: "Kaus Borealis", ko: "카우스 보레알리스"}
+    ra: 276.99268
+    dec: -25.4217
+    dist_ly: 78
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.82
+    desc:
+      en: "The orange giant at the top of the Teapot asterism."
+      ko: "주전자 모양 별무리의 꼭대기에 있는 주황색 거성입니다."
+  - key: "HIP 84012"
+    kind: star
+    name: {en: "Sabik", ko: "사비크"}
+    ra: 257.59452
+    dec: -15.72491
+    dist_ly: 88
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.43
+    desc:
+      en: "Eta Ophiuchi, a close pair of white stars in the Serpent-bearer's knee."
+      ko: "뱀주인의 무릎에 있는 가까운 흰색 별 쌍입니다."
+  - key: "HIP 93506"
+    kind: star
+    name: {en: "Ascella", ko: "아스켈라"}
+    ra: 285.65298
+    dec: -29.88011
+    dist_ly: 88
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.6
+    desc:
+      en: "A close binary of white stars in the Teapot's handle."
+      ko: "주전자 손잡이에 있는 흰색 별의 근접 쌍성입니다."
+  - key: "HIP 88635"
+    kind: star
+    name: {en: "Alnasl", ko: "알나슬"}
+    ra: 271.45204
+    dec: -30.42409
+    dist_ly: 97
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.98
+    desc:
+      en: "The orange giant at the spout of the Teapot, close to the Galactic Centre on the sky."
+      ko: "주전자 주둥이 끝의 주황색 거성으로, 하늘에서 은하 중심 가까이 보입니다."
+  - key: "HIP 90185"
+    kind: star
+    name: {en: "Kaus Australis", ko: "카우스 아우스트랄리스"}
+    ra: 276.04302
+    dec: -34.38462
+    dist_ly: 143
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.79
+    desc:
+      en: "The brightest star of Sagittarius, at the base of the Teapot."
+      ko: "궁수자리에서 가장 밝은 별로, 주전자 바닥에 있습니다."
+  - key: "HIP 89642"
+    kind: star
+    name: {en: "Eta Sagittarii", ko: "궁수자리 에타"}
+    ra: 274.4069
+    dec: -36.76169
+    dist_ly: 149
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.1
+    desc:
+      en: "A red giant at the foot of the Archer."
+      ko: "궁수의 발치에 있는 적색 거성입니다."
+  - key: "HIP 95347"
+    kind: star
+    name: {en: "Rukbat", ko: "루크바트"}
+    ra: 290.97154
+    dec: -40.61594
+    dist_ly: 182
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.96
+    desc:
+      en: "Alpha Sagittarii, a blue-white star far south in the Archer."
+      ko: "궁수자리 남쪽 멀리 있는 청백색 알파별입니다."
+  - key: "HIP 92855"
+    kind: star
+    name: {en: "Nunki", ko: "눈키"}
+    ra: 283.81635
+    dec: -26.29672
+    dist_ly: 228
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.05
+    desc:
+      en: "A hot blue star in the Teapot's handle."
+      ko: "주전자 손잡이의 뜨거운 청색 별입니다."
+  - key: "HIP 86228"
+    kind: star
+    name: {en: "Sargas", ko: "사르가스"}
+    ra: 264.3297
+    dec: -42.99782
+    dist_ly: 300
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 1.86
+    desc:
+      en: "Theta Scorpii, a yellow-white giant in the Scorpion's tail."
+      ko: "전갈 꼬리에 있는 황백색 거성 전갈자리 세타입니다."
+  - key: "HIP 89931"
+    kind: star
+    name: {en: "Kaus Media", ko: "카우스 메디아"}
+    ra: 275.2485
+    dec: -29.8281
+    dist_ly: 348
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.72
+    desc:
+      en: "An orange giant in the middle of the Archer's bow."
+      ko: "궁수의 활 가운데에 있는 주황색 거성입니다."
+  - key: "HIP 81377"
+    kind: star
+    name: {en: "Zeta Ophiuchi", ko: "뱀주인자리 제타"}
+    ra: 249.28974
+    dec: -10.56709
+    dist_ly: 366
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.54
+    desc:
+      en: "A massive runaway star ploughing a bow shock through interstellar gas."
+      ko: "성간 가스를 헤치며 활 모양 충격파를 만드는 질주하는 거대한 별입니다."
+  - key: "HIP 78820"
+    kind: star
+    name: {en: "Acrab", ko: "아크라브"}
+    ra: 241.3593
+    dec: -19.80545
+    dist_ly: 404
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.56
+    desc:
+      en: "Beta Scorpii, a multiple star of hot blue giants on the Scorpion's head."
+      ko: "전갈 머리에 있는 뜨거운 청색 거성들의 다중성 전갈자리 베타입니다."
+  - key: "HIP 78401"
+    kind: star
+    name: {en: "Dschubba", ko: "드슈바"}
+    ra: 240.08335
+    dec: -22.62171
+    dist_ly: 490
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.29
+    desc:
+      en: "Delta Scorpii, a Be star that brightened unexpectedly in 2000."
+      ko: "2000년에 예기치 않게 밝아진 Be형 별 전갈자리 델타입니다."
+  - key: "HIP 81266"
+    kind: star
+    name: {en: "Paikauhale", ko: "파이카우할레"}
+    ra: 248.97065
+    dec: -28.21602
+    dist_ly: 470
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.82
+    desc:
+      en: "Tau Scorpii, a hot blue star with an unusually strong magnetic field."
+      ko: "유난히 강한 자기장을 가진 뜨거운 청색 별 전갈자리 타우입니다."
+  - key: "HIP 80112"
+    kind: star
+    name: {en: "Alniyat", ko: "알니야트"}
+    ra: 245.29715
+    dec: -25.5928
+    dist_ly: 700
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.9
+    desc:
+      en: "Sigma Scorpii, a blue giant beside Antares."
+      ko: "안타레스 옆의 청색 거성 전갈자리 시그마입니다."
+  - key: "HIP 78265"
+    kind: star
+    name: {en: "Fang", ko: "팡"}
+    ra: 239.71298
+    dec: -26.1141
+    dist_ly: 590
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.89
+    desc:
+      en: "Pi Scorpii, an eclipsing pair of hot blue stars on the Scorpion's head."
+      ko: "전갈 머리의 뜨거운 청색 별로 이루어진 식쌍성 전갈자리 파이입니다."
+  - key: "HIP 80763"
+    kind: star
+    name: {en: "Antares", ko: "안타레스"}
+    ra: 247.35192
+    dec: -26.432
+    dist_ly: 550
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 1.06
+    desc:
+      en: "The red supergiant heart of the Scorpion, hundreds of times wider than the Sun."
+      ko: "태양보다 수백 배 큰 전갈의 심장, 적색 초거성입니다."
+  - key: "HIP 85927"
+    kind: star
+    name: {en: "Shaula", ko: "샤울라"}
+    ra: 263.40217
+    dec: -37.10382
+    dist_ly: 570
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.62
+    desc:
+      en: "The blue star at the tip of the Scorpion's sting."
+      ko: "전갈 독침 끝의 청색 별입니다."
+  - key: "HIP 85696"
+    kind: star
+    name: {en: "Lesath", ko: "레사트"}
+    ra: 262.69098
+    dec: -37.29581
+    dist_ly: 580
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.7
+    desc:
+      en: "A blue subgiant beside Shaula at the sting of the Scorpion."
+      ko: "전갈 독침에서 샤울라 옆에 있는 청색 준거성입니다."
+  - key: "IC 4604"
+    kind: reflection_nebula
+    name: {en: "Rho Ophiuchi Cloud Complex", ko: "뱀주인자리 로 구름"}
+    ra: 246.37988
+    dec: -23.43658
+    dist_ly: 450
+    dist_ref: "Ortiz-León et al. 2018 (≈139 pc)"
+    famous: 2
+    vmag: 5.1
+    maj_arcmin: 60.0
+    desc:
+      en: "The nearest region of active star formation, a colourful tangle of dust around Antares."
+      ko: "가장 가까운 활발한 별 탄생 지역으로, 안타레스 주위의 화려한 먼지 구름입니다."
+  - key: "B 68"
+    kind: dark_nebula
+    name: {en: "Barnard 68", ko: "바너드 68"}
+    ra: 257.2125
+    dec: -23.8333
+    dist_ly: 500
+    dist_ref: "Alves et al. 2001 (≈125 pc)"
+    famous: 2
+    maj_arcmin: 3.6
+    desc:
+      en: "A small, dense dark cloud that blots out every star behind it."
+      ko: "뒤에 있는 별빛을 모두 가리는 작고 짙은 암흑 구름입니다."
+  - key: "B 78"
+    kind: dark_nebula
+    name: {en: "Pipe Nebula", ko: "파이프 성운"}
+    ra: 262.5
+    dec: -25.7
+    dist_ly: 430
+    dist_ref: "literature (≈130 pc)"
+    famous: 1
+    maj_arcmin: 200
+    desc:
+      en: "Dark dust lanes in Ophiuchus that form the shape of a smoking pipe."
+      ko: "담배 파이프 모양을 이루는 뱀주인자리의 어두운 먼지 띠입니다."
+  - key: "NGC 6726"
+    kind: reflection_nebula
+    name: {en: "Corona Australis Nebula", ko: "남쪽왕관자리 성운"}
+    ra: 285.41375
+    dec: -36.89131
+    dist_ly: 420
+    dist_ref: "Galli et al. 2020 (≈150 pc)"
+    famous: 1
+    maj_arcmin: 9.0
+    desc:
+      en: "A blue reflection nebula in a nearby star-forming cloud in Corona Australis."
+      ko: "가까운 남쪽왕관자리 별 탄생 구름 속의 푸른 반사성운입니다."
+  - key: "NGC 6475"
+    kind: open_cluster
+    name: {en: "Ptolemy Cluster", ko: "프톨레마이오스 성단"}
+    ra: 268.46325
+    dec: -34.79283
+    dist_ly: 910
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 3.3
+    maj_arcmin: 22.2
+    desc:
+      en: "M7, a bright cluster near the Scorpion's sting, recorded by Ptolemy around AD 130."
+      ko: "전갈 독침 근처의 밝은 성단 M7로, 서기 130년경 프톨레마이오스가 기록했습니다."
+  - key: "IC 4665"
+    kind: open_cluster
+    name: {en: "IC 4665", ko: "IC 4665"}
+    ra: 266.61325
+    dec: 5.64872
+    dist_ly: 1150
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.2
+    maj_arcmin: 24.6
+    desc:
+      en: "A young, loose cluster near Cebalrai in Ophiuchus."
+      ko: "뱀주인자리 케발라이 근처의 젊고 성긴 성단입니다."
+  - key: "NGC 6633"
+    kind: open_cluster
+    name: {en: "NGC 6633", ko: "NGC 6633"}
+    ra: 276.81346
+    dec: 6.50822
+    dist_ly: 1290
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.6
+    maj_arcmin: 12.0
+    desc:
+      en: "A wide binocular cluster in Ophiuchus."
+      ko: "쌍안경으로 보기 좋은 뱀주인자리의 넓은 성단입니다."
+  - key: "NGC 6405"
+    kind: open_cluster
+    name: {en: "Butterfly Cluster", ko: "나비 성단"}
+    ra: 265.08646
+    dec: -32.25417
+    dist_ly: 1520
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 4.2
+    maj_arcmin: 15.6
+    desc:
+      en: "M6, a cluster in Scorpius whose star pattern suggests butterfly wings."
+      ko: "별 배치가 나비 날개를 닮은 전갈자리의 성단 M6입니다."
+  - key: "Gaia BH1"
+    kind: black_hole
+    name: {en: "Gaia BH1", ko: "가이아 BH1"}
+    ra: 262.1712
+    dec: -0.5811
+    dist_ly: 1560
+    dist_ref: "El-Badry et al. 2023 (480 pc)"
+    famous: 2
+    desc:
+      en: "The nearest known black hole, about ten solar masses, found by its pull on a Sun-like star."
+      ko: "태양 같은 별을 끌어당기는 움직임으로 발견된, 태양 질량 약 10배의 가장 가까운 블랙홀입니다."
+  - key: "IC 4756"
+    kind: open_cluster
+    name: {en: "IC 4756", ko: "IC 4756"}
+    ra: 279.71462
+    dec: 5.46217
+    dist_ly: 1550
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.6
+    maj_arcmin: 24.0
+    desc:
+      en: "A large, sparse cluster on the Serpens–Aquila border."
+      ko: "뱀자리와 독수리자리 경계의 크고 성긴 성단입니다."
+  - key: "Gaia BH3"
+    kind: black_hole
+    name: {en: "Gaia BH3", ko: "가이아 BH3"}
+    ra: 294.828
+    dec: 14.9317
+    dist_ly: 1926
+    dist_ref: "Gaia Collaboration 2024 (590 pc)"
+    famous: 2
+    desc:
+      en: "A 33-solar-mass dormant black hole in Aquila, the most massive stellar black hole known in our Galaxy."
+      ko: "독수리자리의 잠든 블랙홀로, 태양 질량 33배인 우리 은하에서 가장 무거운 항성 블랙홀입니다."
+  - key: "IC 4725"
+    kind: open_cluster
+    name: {en: "M25", ko: "M25"}
+    ra: 277.94488
+    dec: -19.11494
+    dist_ly: 2000
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.6
+    maj_arcmin: 14.1
+    desc:
+      en: "A bright open cluster in Sagittarius that contains the Cepheid U Sagittarii."
+      ko: "세페이드 변광성 궁수자리 U를 품은 궁수자리의 밝은 산개성단입니다."
+  - key: "NGC 6494"
+    kind: open_cluster
+    name: {en: "M23", ko: "M23"}
+    ra: 269.26988
+    dec: -18.98533
+    dist_ly: 2050
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.5
+    maj_arcmin: 16.8
+    desc:
+      en: "A rich open cluster of about 150 stars in Sagittarius."
+      ko: "약 150개의 별로 이루어진 궁수자리의 풍부한 산개성단입니다."
+  - key: "NGC 6302"
+    kind: planetary_nebula
+    name: {en: "Bug Nebula", ko: "벌레 성운"}
+    ra: 258.43596
+    dec: -37.10314
+    dist_ly: 3400
+    dist_ref: "literature (≈1.04 kpc)"
+    famous: 2
+    vmag: 9.6
+    maj_arcmin: 0.74
+    desc:
+      en: "A butterfly-shaped planetary nebula around one of the hottest known stars."
+      ko: "알려진 가장 뜨거운 별 가운데 하나를 둘러싼 나비 모양 행성상성운입니다."
+  - key: "NGC 6531"
+    kind: open_cluster
+    name: {en: "M21", ko: "M21"}
+    ra: 271.05604
+    dec: -22.49006
+    dist_ly: 3900
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.9
+    maj_arcmin: 6.0
+    desc:
+      en: "A young cluster just northeast of the Trifid Nebula."
+      ko: "삼렬성운 바로 북동쪽의 젊은 성단입니다."
+  - key: "NGC 6523"
+    kind: emission_nebula
+    name: {en: "Lagoon Nebula", ko: "석호 성운"}
+    ra: 270.92196
+    dec: -24.38017
+    dist_ly: 4100
+    dist_ref: "Gaia DR2 (≈1.25 kpc)"
+    famous: 3
+    vmag: 5.8
+    maj_arcmin: 45.0
+    desc:
+      en: "M8, a vast glowing cloud split by a dark lane, where new stars are forming."
+      ko: "어두운 띠가 가로지르는 거대한 발광 구름 M8로, 새 별들이 태어나고 있습니다."
+  - key: "NGC 6514"
+    kind: emission_nebula
+    name: {en: "Trifid Nebula", ko: "삼렬 성운"}
+    ra: 270.67546
+    dec: -22.97189
+    dist_ly: 4300
+    dist_ref: "Kuhn et al. 2019 (≈1.3 kpc)"
+    famous: 3
+    vmag: 8.5
+    maj_arcmin: 28.0
+    desc:
+      en: "M20, a red emission nebula divided into three lobes by dust lanes, beside a blue reflection nebula."
+      ko: "먼지 띠로 세 갈래 나뉜 붉은 발광성운 M20으로, 옆에 푸른 반사성운이 있습니다."
+  - key: "NGC 6231"
+    kind: open_cluster
+    name: {en: "NGC 6231", ko: "NGC 6231"}
+    ra: 253.5455
+    dec: -41.82425
+    dist_ly: 5200
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 2.6
+    maj_arcmin: 13.8
+    desc:
+      en: "A young cluster of massive blue stars at the heart of the Scorpius OB1 association."
+      ko: "전갈자리 OB1 성협 중심의 무거운 청색 별로 이루어진 젊은 성단입니다."
+  - key: "NGC 6334"
+    kind: emission_nebula
+    name: {en: "Cat's Paw Nebula", ko: "고양이 발 성운"}
+    ra: 260.20708
+    dec: -36.10272
+    dist_ly: 5500
+    dist_ref: "literature (≈1.7 kpc)"
+    famous: 1
+    maj_arcmin: 8.4
+    desc:
+      en: "A star-forming nebula in Scorpius shaped like a paw print."
+      ko: "발자국 모양을 한 전갈자리의 별 탄생 성운입니다."
+  - key: "NGC 6618"
+    kind: emission_nebula
+    name: {en: "Omega Nebula", ko: "오메가 성운"}
+    ra: 275.19629
+    dec: -16.17153
+    dist_ly: 5500
+    dist_ref: "Gaia DR2 (≈1.7 kpc)"
+    famous: 3
+    vmag: 7.0
+    maj_arcmin: 12.6
+    desc:
+      en: "M17, one of the brightest star-forming regions of the Galaxy, also called the Swan Nebula."
+      ko: "우리 은하에서 가장 밝은 별 탄생 지역 가운데 하나인 M17로, 백조 성운이라고도 합니다."
+  - key: "NGC 6611"
+    kind: emission_nebula
+    name: {en: "Eagle Nebula", ko: "독수리 성운"}
+    ra: 274.70071
+    dec: -13.80722
+    dist_ly: 5700
+    dist_ref: "Gaia DR2 (≈1.74 kpc)"
+    famous: 3
+    vmag: 6.0
+    maj_arcmin: 120.0
+    desc:
+      en: "M16, home of the Pillars of Creation, columns of gas sculpted by young stars."
+      ko: "젊은 별들이 깎아 만든 가스 기둥 '창조의 기둥'이 있는 M16입니다."
+  - key: "NGC 6357"
+    kind: emission_nebula
+    name: {en: "War and Peace Nebula", ko: "전쟁과 평화 성운"}
+    ra: 261.18154
+    dec: -34.20133
+    dist_ly: 5900
+    dist_ref: "literature (≈1.8 kpc)"
+    famous: 1
+    maj_arcmin: 3.9
+    desc:
+      en: "A large star-forming nebula in Scorpius with some of the most massive stars known."
+      ko: "알려진 가장 무거운 별들이 있는 전갈자리의 큰 별 탄생 성운입니다."
+  - key: "NGC 6121"
+    kind: globular_cluster
+    name: {en: "M4", ko: "M4"}
+    ra: 245.8975
+    dec: -26.52553
+    dist_ly: 6030
+    dist_ref: "Baumgardt & Vasiliev 2021 (1.85 kpc)"
+    famous: 2
+    vmag: 5.4
+    maj_arcmin: 28.2
+    desc:
+      en: "One of the closest globular clusters, just west of Antares."
+      ko: "안타레스 바로 서쪽의, 가장 가까운 구상성단 가운데 하나입니다."
+  - key: "NGC 6705"
+    kind: open_cluster
+    name: {en: "Wild Duck Cluster", ko: "야생 오리 성단"}
+    ra: 282.77496
+    dec: -6.27003
+    dist_ly: 6200
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 5.8
+    maj_arcmin: 9.0
+    desc:
+      en: "M11, one of the richest open clusters, its bright stars forming a V like flying ducks."
+      ko: "가장 풍부한 산개성단 가운데 하나인 M11로, 밝은 별들이 날아가는 오리 떼처럼 V자를 이룹니다."
+  - key: "WR 104"
+    kind: star
+    name: {en: "WR 104", ko: "WR 104"}
+    ra: 271.8125
+    dec: -23.4294
+    dist_ly: 8000
+    dist_ref: "Tuthill et al. 2008 (≈2.6 kpc)"
+    famous: 1
+    desc:
+      en: "A Wolf–Rayet binary wrapped in a rotating pinwheel of dust."
+      ko: "회전하는 바람개비 모양 먼지에 싸인 볼프-레이에 쌍성입니다."
+  - key: "M 24"
+    kind: open_cluster
+    name: {en: "Sagittarius Star Cloud", ko: "궁수자리 별구름"}
+    ra: 274.2
+    dec: -18.55
+    dist_ly: 10000
+    dist_ref: "literature (≈3 kpc)"
+    famous: 2
+    maj_arcmin: 90
+    desc:
+      en: "M24, a window through the dust onto a dense cloud of distant stars in the Sagittarius Arm."
+      ko: "먼지 사이로 보이는 궁수자리 나선팔의 빽빽한 먼 별구름 M24입니다."
+  - key: "NGC 6656"
+    kind: globular_cluster
+    name: {en: "M22", ko: "M22"}
+    ra: 279.10083
+    dec: -23.90342
+    dist_ly: 10600
+    dist_ref: "Baumgardt & Vasiliev 2021 (3.3 kpc)"
+    famous: 2
+    maj_arcmin: 12.6
+    desc:
+      en: "One of the brightest globular clusters, near the Teapot's lid."
+      ko: "주전자 뚜껑 근처의 가장 밝은 구상성단 가운데 하나입니다."
+  - key: "SN 1604"
+    kind: snr
+    name: {en: "Kepler's Supernova Remnant", ko: "케플러 초신성 잔해"}
+    ra: 262.675
+    dec: -21.4867
+    dist_ly: 17000
+    dist_ref: "Sankrit et al. 2016 (≈5.1 kpc)"
+    famous: 2
+    maj_arcmin: 3
+    desc:
+      en: "The remains of the last supernova seen in the Milky Way with the naked eye, in 1604."
+      ko: "1604년, 우리 은하에서 맨눈으로 관측된 마지막 초신성의 잔해입니다."
+  - key: "Sgr A*"
+    kind: black_hole
+    name: {en: "Sagittarius A*", ko: "궁수자리 A*"}
+    ra: 266.41684
+    dec: -29.00781
+    dist_ly: 26670
+    dist_ref: "GRAVITY Collaboration 2019 (8.178 kpc)"
+    famous: 3
+    desc:
+      en: "The four-million-solar-mass black hole at the centre of the Milky Way."
+      ko: "우리 은하 중심에 있는 태양 질량 4백만 배의 블랙홀입니다."
+  - key: "NGC 6715"
+    kind: globular_cluster
+    name: {en: "M54", ko: "M54"}
+    ra: 283.76363
+    dec: -30.4785
+    dist_ly: 87400
+    dist_ref: "Baumgardt & Vasiliev 2021 (26.8 kpc)"
+    famous: 2
+    vmag: 7.7
+    maj_arcmin: 5.1
+    desc:
+      en: "A globular cluster at the core of the Sagittarius Dwarf Galaxy, which the Milky Way is slowly absorbing."
+      ko: "우리 은하가 서서히 흡수하는 궁수자리 왜소은하의 중심부에 있는 구상성단입니다."
+  - key: "NGC 6822"
+    kind: galaxy
+    name: {en: "Barnard's Galaxy", ko: "바너드 은하"}
+    ra: 296.24058
+    dec: -14.80344
+    dist_ly: 1630000
+    dist_ref: "Cepheids (≈500 kpc)"
+    famous: 2
+    vmag: 10.05
+    maj_arcmin: 17.38
+    desc:
+      en: "NGC 6822, an irregular dwarf galaxy of the Local Group in Sagittarius."
+      ko: "궁수자리에 있는 국부 은하군의 불규칙 왜소은하 NGC 6822입니다."
+
+  # --- Orion course direction (Orion, Taurus, Canis Major/Minor, Monoceros, Gemini, Auriga, Lepus, Eridanus, Puppis) ---
+  - key: "HIP 32349"
+    kind: star
+    name: {en: "Sirius", ko: "시리우스"}
+    ra: 101.28722
+    dec: -16.71612
+    dist_ly: 8.6
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: -1.44
+    desc:
+      en: "The brightest star in the night sky, with a white dwarf companion."
+      ko: "밤하늘에서 가장 밝은 별로, 백색 왜성 동반성이 있습니다."
+  - key: "HIP 16537"
+    kind: star
+    name: {en: "Epsilon Eridani", ko: "에리다누스자리 엡실론"}
+    ra: 53.23272
+    dec: -9.45826
+    dist_ly: 10.5
+    dist_ref: "Gaia DR3 parallax"
+    famous: 2
+    vmag: 3.72
+    desc:
+      en: "A young orange dwarf with dust belts and a giant planet."
+      ko: "먼지 띠와 거대 행성을 가진 젊은 주황색 왜성입니다."
+  - key: "HIP 37279"
+    kind: star
+    name: {en: "Procyon", ko: "프로키온"}
+    ra: 114.8255
+    dec: 5.22499
+    dist_ly: 11.46
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.4
+    desc:
+      en: "The brightest star of Canis Minor, with a white dwarf companion."
+      ko: "작은개자리에서 가장 밝은 별로, 백색 왜성 동반성이 있습니다."
+  - key: "HIP 36208"
+    kind: star
+    name: {en: "Luyten's Star", ko: "루이텐별"}
+    ra: 111.85207
+    dec: 5.22579
+    dist_ly: 12.35
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 9.84
+    desc:
+      en: "A red dwarf near Procyon with a planet in its habitable zone."
+      ko: "프로키온 근처의 적색 왜성으로, 생명 가능 지대에 행성이 있습니다."
+  - key: "HIP 24186"
+    kind: star
+    name: {en: "Kapteyn's Star", ko: "캅테인별"}
+    ra: 77.91253
+    dec: -45.01842
+    dist_ly: 12.8
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 8.86
+    desc:
+      en: "An ancient halo star passing through the solar neighbourhood."
+      ko: "태양 근처를 지나가는 오래된 헤일로 별입니다."
+  - key: "HIP 19849"
+    kind: star
+    name: {en: "40 Eridani", ko: "에리다누스자리 40"}
+    ra: 63.81806
+    dec: -7.65287
+    dist_ly: 16.3
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 4.43
+    desc:
+      en: "A triple star with the easiest white dwarf to see in a small telescope."
+      ko: "작은 망원경으로 가장 보기 쉬운 백색 왜성이 있는 삼중성입니다."
+  - key: "HIP 29295"
+    kind: star
+    name: {en: "Gliese 229", ko: "글리제 229"}
+    ra: 92.64426
+    dec: -21.86464
+    dist_ly: 18.8
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 8.15
+    desc:
+      en: "A red dwarf whose companion was the first brown dwarf ever imaged, in 1995."
+      ko: "1995년 처음으로 촬영된 갈색 왜성을 동반한 적색 왜성입니다."
+  - key: "HIP 22449"
+    kind: star
+    name: {en: "Tabit", ko: "타비트"}
+    ra: 72.46004
+    dec: 6.96128
+    dist_ly: 26.3
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.19
+    desc:
+      en: "Pi-3 Orionis, a Sun-like star at the centre of Orion's shield."
+      ko: "오리온 방패 가운데에 있는 태양 같은 별 오리온자리 파이-3입니다."
+  - key: "HIP 37826"
+    kind: star
+    name: {en: "Pollux", ko: "폴룩스"}
+    ra: 116.32916
+    dec: 28.0262
+    dist_ly: 33.8
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 1.16
+    desc:
+      en: "An orange giant with a known planet, the brighter of the Gemini twins."
+      ko: "행성을 거느린 주황색 거성으로, 쌍둥이자리에서 더 밝은 별입니다."
+  - key: "HIP 24608"
+    kind: star
+    name: {en: "Capella", ko: "카펠라"}
+    ra: 79.17225
+    dec: 45.99799
+    dist_ly: 42.9
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.08
+    desc:
+      en: "A pair of yellow giants that shine as the bright star of Auriga."
+      ko: "마차부자리의 밝은 별로 빛나는 노란 거성 한 쌍입니다."
+  - key: "HIP 36850"
+    kind: star
+    name: {en: "Castor", ko: "카스토르"}
+    ra: 113.64951
+    dec: 31.88828
+    dist_ly: 51
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.58
+    desc:
+      en: "A sextuple star system in Gemini."
+      ko: "쌍둥이자리의 여섯 겹 항성계입니다."
+  - key: "HIP 21421"
+    kind: star
+    name: {en: "Aldebaran", ko: "알데바란"}
+    ra: 68.98016
+    dec: 16.5093
+    dist_ly: 65.3
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.87
+    desc:
+      en: "The orange giant eye of the Bull, in front of the Hyades."
+      ko: "히아데스 성단 앞에 있는 황소의 눈, 주황색 거성입니다."
+  - key: "HIP 23875"
+    kind: star
+    name: {en: "Cursa", ko: "쿠르사"}
+    ra: 76.96243
+    dec: -5.08645
+    dist_ly: 89
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.78
+    desc:
+      en: "A white giant near Rigel at the source of the river Eridanus."
+      ko: "에리다누스 강의 발원지, 리겔 근처의 흰색 거성입니다."
+  - key: "HIP 31681"
+    kind: star
+    name: {en: "Alhena", ko: "알헤나"}
+    ra: 99.42792
+    dec: 16.39925
+    dist_ly: 109
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 1.93
+    desc:
+      en: "Gamma Geminorum, a white subgiant at the foot of Pollux's twin."
+      ko: "쌍둥이 발치에 있는 흰색 준거성 쌍둥이자리 감마입니다."
+  - key: "HIP 25428"
+    kind: star
+    name: {en: "Elnath", ko: "엘나트"}
+    ra: 81.57297
+    dec: 28.60745
+    dist_ly: 134
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.65
+    desc:
+      en: "Beta Tauri, the blue-white star at the tip of the Bull's northern horn."
+      ko: "황소의 북쪽 뿔 끝에 있는 청백색 별 황소자리 베타입니다."
+  - key: "Mel 25"
+    kind: open_cluster
+    name: {en: "Hyades", ko: "히아데스 성단"}
+    ra: 66.725
+    dec: 15.86667
+    dist_ly: 153
+    dist_ref: "Gaia DR2 cluster parallax (47 pc)"
+    famous: 3
+    maj_arcmin: 329.0
+    desc:
+      en: "The nearest open cluster, a V-shaped group forming the Bull's face."
+      ko: "가장 가까운 산개성단으로, 황소의 얼굴을 이루는 V자 별무리입니다."
+  - key: "HIP 25606"
+    kind: star
+    name: {en: "Nihal", ko: "니할"}
+    ra: 82.06134
+    dec: -20.75944
+    dist_ly: 160
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.81
+    desc:
+      en: "Beta Leporis, a yellow giant in the Hare beneath Orion's feet."
+      ko: "오리온 발아래 토끼자리의 노란 거성 토끼자리 베타입니다."
+  - key: "HIP 25336"
+    kind: star
+    name: {en: "Bellatrix", ko: "벨라트릭스"}
+    ra: 81.28276
+    dec: 6.3497
+    dist_ly: 250
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 1.64
+    desc:
+      en: "The hot blue giant on Orion's western shoulder."
+      ko: "오리온의 서쪽 어깨에 있는 뜨거운 청색 거성입니다."
+  - key: "M 45"
+    kind: open_cluster
+    name: {en: "Pleiades", ko: "플레이아데스 성단"}
+    ra: 56.86917
+    dec: 24.10528
+    dist_ly: 444
+    dist_ref: "Gaia DR2 cluster parallax (136 pc)"
+    famous: 3
+    vmag: 1.2
+    maj_arcmin: 150.0
+    desc:
+      en: "The Seven Sisters, a young cluster of blue stars veiled in reflection nebulosity."
+      ko: "일곱 자매라 불리는, 반사성운에 싸인 젊은 청색 별들의 성단입니다."
+  - key: "HIP 33579"
+    kind: star
+    name: {en: "Adhara", ko: "아드하라"}
+    ra: 104.65645
+    dec: -28.97208
+    dist_ly: 430
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.5
+    desc:
+      en: "Epsilon Canis Majoris, the brightest source of extreme-ultraviolet light in our sky."
+      ko: "우리 하늘에서 극자외선이 가장 밝은 별인 큰개자리 엡실론입니다."
+  - key: "HIP 26451"
+    kind: star
+    name: {en: "Tianguan", ko: "톈관"}
+    ra: 84.41119
+    dec: 21.14255
+    dist_ly: 440
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.97
+    desc:
+      en: "Zeta Tauri, the tip of the Bull's southern horn, just beside the Crab Nebula on the sky."
+      ko: "황소의 남쪽 뿔 끝, 하늘에서 게성운 바로 옆에 있는 황소자리 제타입니다."
+  - key: "HIP 20390"
+    kind: star
+    name: {en: "T Tauri", ko: "황소자리 T"}
+    ra: 65.49764
+    dec: 19.53512
+    dist_ly: 470
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 9.81
+    desc:
+      en: "The prototype of young, still-contracting Sun-like stars."
+      ko: "아직 수축 중인 젊은 태양형 별들의 원형입니다."
+  - key: "HIP 30324"
+    kind: star
+    name: {en: "Mirzam", ko: "미르잠"}
+    ra: 95.67494
+    dec: -17.95592
+    dist_ly: 490
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 1.98
+    desc:
+      en: "Beta Canis Majoris, a pulsating blue giant that rises before Sirius."
+      ko: "시리우스보다 먼저 떠오르는 맥동 청색 거성 큰개자리 베타입니다."
+  - key: "HIP 27989"
+    kind: star
+    name: {en: "Betelgeuse", ko: "베텔게우스"}
+    ra: 88.79293
+    dec: 7.40706
+    dist_ly: 548
+    dist_ref: "Joyce et al. 2020"
+    famous: 3
+    vmag: 0.45
+    desc:
+      en: "The red supergiant on Orion's shoulder, one day to end as a supernova."
+      ko: "오리온의 어깨에 있는 적색 초거성으로, 언젠가 초신성이 될 것입니다."
+  - key: "HIP 27366"
+    kind: star
+    name: {en: "Saiph", ko: "사이프"}
+    ra: 86.93912
+    dec: -9.66961
+    dist_ly: 650
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.07
+    desc:
+      en: "The blue supergiant on Orion's eastern knee."
+      ko: "오리온의 동쪽 무릎에 있는 청색 초거성입니다."
+  - key: "HIP 24436"
+    kind: star
+    name: {en: "Rigel", ko: "리겔"}
+    ra: 78.63447
+    dec: -8.20164
+    dist_ly: 860
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.18
+    desc:
+      en: "The blue supergiant on Orion's foot, tens of thousands of times as luminous as the Sun."
+      ko: "태양보다 수만 배 밝은, 오리온의 발에 있는 청색 초거성입니다."
+  - key: "NGC 1909"
+    kind: reflection_nebula
+    name: {en: "Witch Head Nebula", ko: "마녀 머리 성운"}
+    ra: 76.231
+    dec: -7.26564
+    dist_ly: 900
+    dist_ref: "literature (≈280 pc)"
+    famous: 1
+    maj_arcmin: 180.0
+    desc:
+      en: "A faint blue reflection nebula lit by Rigel, shaped like a witch's profile."
+      ko: "리겔이 비추는 희미한 푸른 반사성운으로, 마녀 옆얼굴을 닮았습니다."
+  - key: "HIP 26207"
+    kind: star
+    name: {en: "Meissa", ko: "메이사"}
+    ra: 83.78449
+    dec: 9.93416
+    dist_ly: 1100
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.39
+    desc:
+      en: "Lambda Orionis, the blue giant at Orion's head inside a ring of glowing gas."
+      ko: "빛나는 가스 고리 안, 오리온의 머리에 있는 청색 거성 오리온자리 람다입니다."
+  - key: "HIP 25930"
+    kind: star
+    name: {en: "Mintaka", ko: "민타카"}
+    ra: 83.00168
+    dec: -0.29909
+    dist_ly: 1200
+    dist_ref: "Shenar et al. 2015 (≈380 pc)"
+    famous: 3
+    vmag: 2.25
+    desc:
+      en: "The westernmost star of Orion's Belt, a multiple system of hot blue stars."
+      ko: "오리온 허리띠의 가장 서쪽 별로, 뜨거운 청색 별들의 다중성계입니다."
+  - key: "HIP 26727"
+    kind: star
+    name: {en: "Alnitak", ko: "알니탁"}
+    ra: 85.1897
+    dec: -1.94257
+    dist_ly: 1260
+    dist_ref: "Hummel et al. 2013 (≈387 pc)"
+    famous: 3
+    vmag: 1.74
+    desc:
+      en: "The eastern star of Orion's Belt, beside the Flame and Horsehead nebulae."
+      ko: "불꽃 성운과 말머리 성운 옆에 있는 오리온 허리띠의 동쪽 별입니다."
+  - key: "HIP 26549"
+    kind: star
+    name: {en: "Sigma Orionis", ko: "오리온자리 시그마"}
+    ra: 84.68653
+    dec: -2.60007
+    dist_ly: 1260
+    dist_ref: "Schaefer et al. 2016 (≈387 pc)"
+    famous: 1
+    vmag: 3.77
+    desc:
+      en: "A multiple star below the Belt that lights the edge of the Horsehead's cloud."
+      ko: "허리띠 아래의 다중성으로, 말머리 성운 구름의 가장자리를 비춥니다."
+  - key: "HIP 26241"
+    kind: star
+    name: {en: "Hatysa", ko: "하티사"}
+    ra: 83.85826
+    dec: -5.9099
+    dist_ly: 1300
+    dist_ref: "literature (≈400 pc)"
+    famous: 1
+    vmag: 2.75
+    desc:
+      en: "Iota Orionis, the bright star at the tip of Orion's sword."
+      ko: "오리온의 칼끝에 있는 밝은 별 오리온자리 이오타입니다."
+  - key: "HIP 26221"
+    kind: star
+    name: {en: "Theta-1 Orionis C", ko: "오리온자리 세타1 C"}
+    ra: 83.81861
+    dec: -5.3897
+    dist_ly: 1344
+    dist_ref: "VLBA parallax of the ONC (≈412 pc)"
+    famous: 2
+    vmag: 5.13
+    desc:
+      en: "The brightest star of the Trapezium, whose light makes the Orion Nebula glow."
+      ko: "오리온 대성운을 빛나게 하는, 사다리꼴 성단에서 가장 밝은 별입니다."
+  - key: "NGC 1976"
+    kind: emission_nebula
+    name: {en: "Orion Nebula", ko: "오리온 대성운"}
+    ra: 83.81867
+    dec: -5.38967
+    dist_ly: 1344
+    dist_ref: "Menten et al. 2007 (414 pc)"
+    famous: 3
+    vmag: 4.0
+    maj_arcmin: 90.0
+    desc:
+      en: "M42, the nearest large stellar nursery, visible to the naked eye in Orion's sword."
+      ko: "오리온의 칼에서 맨눈으로 보이는 가장 가까운 큰 별 탄생 지역 M42입니다."
+  - key: "NGC 1982"
+    kind: emission_nebula
+    name: {en: "De Mairan's Nebula", ko: "드메랑 성운"}
+    ra: 83.88075
+    dec: -5.26747
+    dist_ly: 1344
+    dist_ref: "Menten et al. 2007 (414 pc)"
+    famous: 1
+    vmag: 9.0
+    maj_arcmin: 20.0
+    desc:
+      en: "M43, a small round part of the Orion Nebula, separated by a dark lane."
+      ko: "어두운 띠로 나뉜 오리온 대성운의 작고 둥근 부분 M43입니다."
+  - key: "NGC 1977"
+    kind: reflection_nebula
+    name: {en: "Running Man Nebula", ko: "달리는 사람 성운"}
+    ra: 83.81583
+    dec: -4.84433
+    dist_ly: 1344
+    dist_ref: "Menten et al. 2007 (414 pc)"
+    famous: 1
+    maj_arcmin: 10.2
+    desc:
+      en: "A blue reflection nebula just north of the Orion Nebula."
+      ko: "오리온 대성운 바로 북쪽의 푸른 반사성운입니다."
+  - key: "NGC 2024"
+    kind: emission_nebula
+    name: {en: "Flame Nebula", ko: "불꽃 성운"}
+    ra: 85.42737
+    dec: -1.85628
+    dist_ly: 1350
+    dist_ref: "Kounkel et al. 2017 (≈415 pc)"
+    famous: 2
+    maj_arcmin: 30.0
+    desc:
+      en: "A glowing cloud split by dark dust beside Alnitak, hiding a young cluster."
+      ko: "알니탁 옆에서 어두운 먼지로 갈라진 발광 구름으로, 젊은 성단을 숨기고 있습니다."
+  - key: "NGC 2068"
+    kind: reflection_nebula
+    name: {en: "M78", ko: "M78"}
+    ra: 86.69092
+    dec: 0.07931
+    dist_ly: 1350
+    dist_ref: "Kounkel et al. 2017 (≈415 pc)"
+    famous: 2
+    vmag: 8.0
+    maj_arcmin: 4.5
+    desc:
+      en: "The brightest reflection nebula in the sky, in the Orion B cloud."
+      ko: "오리온 B 구름 속의, 하늘에서 가장 밝은 반사성운입니다."
+  - key: "B 33"
+    kind: dark_nebula
+    name: {en: "Horsehead Nebula", ko: "말머리 성운"}
+    ra: 85.24583
+    dec: -2.45833
+    dist_ly: 1375
+    dist_ref: "literature (≈420 pc)"
+    famous: 3
+    maj_arcmin: 6.0
+    desc:
+      en: "A dark cloud shaped like a horse's head, silhouetted against glowing IC 434."
+      ko: "빛나는 IC 434를 배경으로 말 머리 모양의 실루엣을 드러낸 암흑 구름입니다."
+  - key: "Sh 2-276"
+    kind: emission_nebula
+    name: {en: "Barnard's Loop", ko: "바너드 고리"}
+    ra: 86.5
+    dec: -1.0
+    dist_ly: 1440
+    dist_ref: "literature (≈440 pc)"
+    famous: 2
+    maj_arcmin: 600
+    desc:
+      en: "A huge faint arc of glowing gas around Orion, blown by ancient supernovae."
+      ko: "옛 초신성들이 불어 만든, 오리온을 감싸는 거대하고 희미한 발광 가스 호입니다."
+  - key: "IC 405"
+    kind: emission_nebula
+    name: {en: "Flaming Star Nebula", ko: "불타는 별 성운"}
+    ra: 79.12283
+    dec: 34.35617
+    dist_ly: 1500
+    dist_ref: "literature (≈460 pc)"
+    famous: 1
+    vmag: 10.0
+    maj_arcmin: 50.0
+    desc:
+      en: "A nebula in Auriga lit by the runaway star AE Aurigae."
+      ko: "질주하는 별 마차부자리 AE가 비추는 마차부자리의 성운입니다."
+  - key: "HIP 23203"
+    kind: star
+    name: {en: "Hind's Crimson Star", ko: "힌드의 진홍별"}
+    ra: 74.90145
+    dec: -14.80626
+    dist_ly: 1350
+    dist_ref: "Hipparcos parallax (≈)"
+    famous: 1
+    vmag: 8.08
+    desc:
+      en: "R Leporis, a carbon star whose deep red colour deepens toward minimum light."
+      ko: "어두워질수록 붉은빛이 짙어지는 탄소별 토끼자리 R입니다."
+  - key: "HIP 34444"
+    kind: star
+    name: {en: "Wezen", ko: "웨젠"}
+    ra: 107.09785
+    dec: -26.3932
+    dist_ly: 1600
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 1.83
+    desc:
+      en: "Delta Canis Majoris, a yellow-white supergiant in the Great Dog."
+      ko: "큰개자리의 황백색 초거성 큰개자리 델타입니다."
+  - key: "NGC 2422"
+    kind: open_cluster
+    name: {en: "M47", ko: "M47"}
+    ra: 114.14592
+    dec: -14.48261
+    dist_ly: 1570
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 4.4
+    maj_arcmin: 19.8
+    desc:
+      en: "A bright, loose cluster in Puppis visible to the naked eye."
+      ko: "맨눈으로 보이는 고물자리의 밝고 성긴 성단입니다."
+  - key: "HIP 26311"
+    kind: star
+    name: {en: "Alnilam", ko: "알닐람"}
+    ra: 84.05338
+    dec: -1.20192
+    dist_ly: 2000
+    dist_ref: "Hipparcos new reduction (≈606 pc)"
+    famous: 3
+    vmag: 1.69
+    desc:
+      en: "The central star of Orion's Belt, a blue supergiant."
+      ko: "오리온 허리띠 가운데의 청색 초거성입니다."
+  - key: "HIP 35904"
+    kind: star
+    name: {en: "Aludra", ko: "알루드라"}
+    ra: 111.02376
+    dec: -29.3031
+    dist_ly: 2000
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.45
+    desc:
+      en: "Eta Canis Majoris, a blue supergiant at the Great Dog's tail."
+      ko: "큰개 꼬리의 청색 초거성 큰개자리 에타입니다."
+  - key: "HIP 25985"
+    kind: star
+    name: {en: "Arneb", ko: "아르네브"}
+    ra: 83.18256
+    dec: -17.82229
+    dist_ly: 2200
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.58
+    desc:
+      en: "Alpha Leporis, a yellow-white supergiant, the brightest star of the Hare."
+      ko: "토끼자리에서 가장 밝은 황백색 초거성입니다."
+  - key: "NGC 2287"
+    kind: open_cluster
+    name: {en: "M41", ko: "M41"}
+    ra: 101.49975
+    dec: -20.75422
+    dist_ly: 2280
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 4.5
+    maj_arcmin: 12.0
+    desc:
+      en: "A bright cluster just south of Sirius, described by Aristotle."
+      ko: "시리우스 바로 남쪽의 밝은 성단으로, 아리스토텔레스가 기록했습니다."
+  - key: "NGC 2264"
+    kind: open_cluster
+    name: {en: "Christmas Tree Cluster", ko: "크리스마스트리 성단"}
+    ra: 100.24271
+    dec: 9.89547
+    dist_ly: 2350
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    vmag: 3.9
+    maj_arcmin: 11.4
+    desc:
+      en: "A young cluster in Monoceros, with the dark Cone Nebula at its tip."
+      ko: "끝에 어두운 원뿔 성운이 있는 외뿔소자리의 젊은 성단입니다."
+  - key: "NGC 2261"
+    kind: reflection_nebula
+    name: {en: "Hubble's Variable Nebula", ko: "허블의 변광 성운"}
+    ra: 99.78963
+    dec: 8.74433
+    dist_ly: 2500
+    dist_ref: "literature (≈760 pc)"
+    famous: 1
+    vmag: 11.85
+    maj_arcmin: 2.0
+    desc:
+      en: "A fan-shaped nebula whose shape changes over weeks as shadows sweep across it."
+      ko: "그림자가 지나가며 몇 주 만에 모습이 바뀌는 부채꼴 성운입니다."
+  - key: "NGC 2168"
+    kind: open_cluster
+    name: {en: "M35", ko: "M35"}
+    ra: 92.27108
+    dec: 24.33864
+    dist_ly: 2800
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 2
+    maj_arcmin: 24.0
+    desc:
+      en: "A rich cluster at the feet of the Gemini twins."
+      ko: "쌍둥이의 발치에 있는 풍부한 성단입니다."
+  - key: "Sh 2-240"
+    kind: snr
+    name: {en: "Simeis 147", ko: "시메이스 147"}
+    ra: 85.0
+    dec: 27.8
+    dist_ly: 3000
+    dist_ref: "Gaia DR2 pulsar association (≈1.4 kpc)"
+    famous: 1
+    maj_arcmin: 180
+    desc:
+      en: "The Spaghetti Nebula, a delicate shell of filaments from a supernova 40,000 years ago."
+      ko: "4만 년 전 초신성이 남긴 섬세한 실 모양 껍질로, 스파게티 성운이라고도 합니다."
+  - key: "NGC 2323"
+    kind: open_cluster
+    name: {en: "M50", ko: "M50"}
+    ra: 105.66863
+    dec: -8.36403
+    dist_ly: 3200
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.9
+    maj_arcmin: 14.1
+    desc:
+      en: "A heart-shaped open cluster in Monoceros."
+      ko: "하트 모양을 한 외뿔소자리의 산개성단입니다."
+  - key: "NGC 1912"
+    kind: open_cluster
+    name: {en: "M38", ko: "M38"}
+    ra: 82.17704
+    dec: 35.85492
+    dist_ly: 3500
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.4
+    maj_arcmin: 9.6
+    desc:
+      en: "A cross-shaped cluster in Auriga."
+      ko: "십자 모양을 한 마차부자리의 성단입니다."
+  - key: "NGC 2447"
+    kind: open_cluster
+    name: {en: "M93", ko: "M93"}
+    ra: 116.12179
+    dec: -23.85308
+    dist_ly: 3600
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.2
+    maj_arcmin: 15.0
+    desc:
+      en: "A wedge-shaped open cluster in Puppis."
+      ko: "쐐기 모양을 한 고물자리의 산개성단입니다."
+  - key: "HIP 35793"
+    kind: star
+    name: {en: "VY Canis Majoris", ko: "큰개자리 VY"}
+    ra: 110.74305
+    dec: -25.76755
+    dist_ly: 3800
+    dist_ref: "Zhang et al. 2012 (1.17 kpc)"
+    famous: 2
+    vmag: 8.08
+    desc:
+      en: "One of the largest known stars, a red hypergiant shedding vast clouds of dust."
+      ko: "거대한 먼지 구름을 내뿜는 적색 극대거성으로, 알려진 가장 큰 별 가운데 하나입니다."
+  - key: "NGC 1960"
+    kind: open_cluster
+    name: {en: "M36", ko: "M36"}
+    ra: 84.07392
+    dec: 34.14075
+    dist_ly: 3900
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.0
+    maj_arcmin: 7.2
+    desc:
+      en: "A young, compact cluster in Auriga."
+      ko: "마차부자리의 젊고 촘촘한 성단입니다."
+  - key: "NGC 2362"
+    kind: open_cluster
+    name: {en: "Tau Canis Majoris Cluster", ko: "큰개자리 타우 성단"}
+    ra: 109.67279
+    dec: -24.95419
+    dist_ly: 4400
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    maj_arcmin: 7.2
+    desc:
+      en: "A very young cluster around the bright star Tau Canis Majoris."
+      ko: "밝은 별 큰개자리 타우를 둘러싼 아주 젊은 성단입니다."
+  - key: "NGC 2099"
+    kind: open_cluster
+    name: {en: "M37", ko: "M37"}
+    ra: 88.07646
+    dec: 32.553
+    dist_ly: 4500
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.6
+    maj_arcmin: 11.4
+    desc:
+      en: "The richest of the three Auriga Messier clusters."
+      ko: "마차부자리 메시에 성단 셋 가운데 가장 풍부한 성단입니다."
+  - key: "NGC 2437"
+    kind: open_cluster
+    name: {en: "M46", ko: "M46"}
+    ra: 115.44508
+    dec: -14.81
+    dist_ly: 5000
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.1
+    maj_arcmin: 21.0
+    desc:
+      en: "A rich cluster in Puppis with a planetary nebula seen in front of it."
+      ko: "앞쪽에 행성상성운이 겹쳐 보이는 고물자리의 풍부한 성단입니다."
+  - key: "NGC 2237"
+    kind: emission_nebula
+    name: {en: "Rosette Nebula", ko: "장미 성운"}
+    ra: 97.72754
+    dec: 5.04917
+    dist_ly: 5200
+    dist_ref: "Gaia DR2 (≈1.6 kpc)"
+    famous: 3
+    maj_arcmin: 80.0
+    desc:
+      en: "A great rose of glowing gas around the young cluster NGC 2244 in Monoceros."
+      ko: "외뿔소자리의 젊은 성단 NGC 2244를 둘러싼 거대한 장미 모양 발광 가스입니다."
+  - key: "NGC 1952"
+    kind: snr
+    name: {en: "Crab Nebula", ko: "게 성운"}
+    ra: 83.63321
+    dec: 22.01447
+    dist_ly: 6500
+    dist_ref: "Trimble 1973 (≈2 kpc)"
+    famous: 3
+    vmag: 8.4
+    maj_arcmin: 8.0
+    desc:
+      en: "M1, the remnant of the supernova recorded in 1054, with a spinning pulsar at its centre."
+      ko: "1054년에 기록된 초신성의 잔해 M1로, 중심에 빠르게 도는 펄서가 있습니다."
+  - key: "NGC 1904"
+    kind: globular_cluster
+    name: {en: "M79", ko: "M79"}
+    ra: 81.04413
+    dec: -24.52422
+    dist_ly: 42000
+    dist_ref: "Baumgardt & Vasiliev 2021 (12.9 kpc)"
+    famous: 1
+    vmag: 8.16
+    maj_arcmin: 7.2
+    desc:
+      en: "A globular cluster in Lepus, far out on the opposite side of the sky from the Galactic Centre."
+      ko: "은하 중심의 반대편 하늘, 토끼자리 멀리 있는 구상성단입니다."
+  - key: "LMC"
+    kind: galaxy
+    name: {en: "Large Magellanic Cloud", ko: "대마젤란은하"}
+    ra: 80.89375
+    dec: -69.75611
+    dist_ly: 161700
+    dist_ref: "Pietrzyński et al. 2019 (49.6 kpc)"
+    famous: 3
+    vmag: 0.29
+    maj_arcmin: 646.0
+    desc:
+      en: "The largest satellite galaxy of the Milky Way, home of the Tarantula Nebula."
+      ko: "타란툴라 성운이 있는 우리 은하의 가장 큰 위성 은하입니다."
+  - key: "NGC 292"
+    kind: galaxy
+    name: {en: "Small Magellanic Cloud", ko: "소마젤란은하"}
+    ra: 13.18658
+    dec: -72.82861
+    dist_ly: 204000
+    dist_ref: "Graczyk et al. 2020 (62.4 kpc)"
+    famous: 3
+    vmag: 2.3
+    maj_arcmin: 299.92
+    desc:
+      en: "A dwarf galaxy near the LMC, linked to it by a bridge of gas."
+      ko: "가스 다리로 대마젤란은하와 이어진 왜소은하입니다."
+  - key: "NGC 1399"
+    kind: galaxy
+    name: {en: "Fornax Cluster", ko: "화로자리 은하단"}
+    ra: 54.62096
+    dec: -35.45067
+    dist_ly: 62000000
+    dist_ref: "SBF (≈19 Mpc)"
+    famous: 2
+    vmag: 9.4
+    maj_arcmin: 8.51
+    desc:
+      en: "The second-richest galaxy cluster within 100 million light-years, centred on NGC 1399."
+      ko: "1억 광년 안에서 두 번째로 풍부한 은하단으로, NGC 1399가 중심에 있습니다."
+
+  # --- Andromeda course direction (Andromeda, Cassiopeia, Perseus, Triangulum, Pegasus, Lacerta, Cepheus) ---
+  - key: "Ross 248"
+    kind: star
+    name: {en: "Ross 248", ko: "로스 248"}
+    ra: 355.47568
+    dec: 44.17492
+    dist_ly: 10.3
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 12.29
+    desc:
+      en: "A red dwarf that will be the closest star to the Sun in about 36,000 years."
+      ko: "약 3만 6천 년 뒤 태양에 가장 가까운 별이 될 적색 왜성입니다."
+  - key: "HIP 1475"
+    kind: star
+    name: {en: "Groombridge 34", ko: "그룸브리지 34"}
+    ra: 4.59261
+    dec: 44.02295
+    dist_ly: 11.6
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 8.09
+    desc:
+      en: "A pair of red dwarfs in Andromeda, one with two known planets."
+      ko: "안드로메다자리의 적색 왜성 쌍으로, 한쪽에 행성 두 개가 알려져 있습니다."
+  - key: "HIP 112460"
+    kind: star
+    name: {en: "EV Lacertae", ko: "도마뱀자리 EV"}
+    ra: 341.7079
+    dec: 44.33399
+    dist_ly: 16.5
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 10.29
+    desc:
+      en: "A young red dwarf known for powerful flares."
+      ko: "강력한 플레어로 알려진 젊은 적색 왜성입니다."
+  - key: "HIP 3821"
+    kind: star
+    name: {en: "Achird", ko: "아키르드"}
+    ra: 12.2739
+    dec: 57.81519
+    dist_ly: 19.4
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.46
+    desc:
+      en: "Eta Cassiopeiae, a Sun-like star with an orange-dwarf companion."
+      ko: "주황색 왜성 동반성을 가진 태양 같은 별 카시오페이아자리 에타입니다."
+  - key: "HIP 5336"
+    kind: star
+    name: {en: "Mu Cassiopeiae", ko: "카시오페이아자리 뮤"}
+    ra: 17.06216
+    dec: 54.92034
+    dist_ly: 24.6
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 5.17
+    desc:
+      en: "A metal-poor halo star crossing the disc at high speed."
+      ko: "빠르게 원반을 가로지르는 금속이 적은 헤일로 별입니다."
+  - key: "HIP 7513"
+    kind: star
+    name: {en: "Upsilon Andromedae", ko: "안드로메다자리 웁실론"}
+    ra: 24.19948
+    dec: 41.40546
+    dist_ly: 44
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 4.1
+    desc:
+      en: "The first Sun-like star found with several planets, in 1999."
+      ko: "1999년 여러 행성이 처음 발견된 태양 같은 별입니다."
+  - key: "HIP 105199"
+    kind: star
+    name: {en: "Alderamin", ko: "알데라민"}
+    ra: 319.64445
+    dec: 62.58557
+    dist_ly: 49
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.45
+    desc:
+      en: "A fast-spinning white star that will be the pole star around AD 7500."
+      ko: "서기 7500년경 북극성이 될, 빠르게 자전하는 흰색 별입니다."
+  - key: "HIP 113357"
+    kind: star
+    name: {en: "51 Pegasi", ko: "페가수스자리 51"}
+    ra: 344.36655
+    dec: 20.76883
+    dist_ly: 50.6
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 5.45
+    desc:
+      en: "The first Sun-like star found to host a planet, in 1995."
+      ko: "1995년 처음으로 행성이 발견된 태양 같은 별입니다."
+  - key: "HIP 746"
+    kind: star
+    name: {en: "Caph", ko: "카프"}
+    ra: 2.29331
+    dec: 59.14978
+    dist_ly: 54.7
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.28
+    desc:
+      en: "Beta Cassiopeiae, a white giant at one end of the W of Cassiopeia."
+      ko: "카시오페이아 W자의 한쪽 끝에 있는 흰색 거성입니다."
+  - key: "HIP 8796"
+    kind: star
+    name: {en: "Mothallah", ko: "모탈라"}
+    ra: 28.27044
+    dec: 29.57883
+    dist_ly: 63
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.42
+    desc:
+      en: "Alpha Trianguli, a yellow-white star at the tip of the Triangle."
+      ko: "삼각형 꼭짓점에 있는 황백색 별 삼각형자리 알파입니다."
+  - key: "HIP 9884"
+    kind: star
+    name: {en: "Hamal", ko: "하말"}
+    ra: 31.79333
+    dec: 23.46242
+    dist_ly: 66
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.01
+    desc:
+      en: "Alpha Arietis, the orange giant head of the Ram."
+      ko: "양의 머리에 있는 주황색 거성 양자리 알파입니다."
+  - key: "HIP 8903"
+    kind: star
+    name: {en: "Sheratan", ko: "셰라탄"}
+    ra: 28.66002
+    dec: 20.80804
+    dist_ly: 59.6
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.64
+    desc:
+      en: "Beta Arietis, a white star on the Ram's horn."
+      ko: "양의 뿔에 있는 흰색 별 양자리 베타입니다."
+  - key: "HIP 116584"
+    kind: star
+    name: {en: "Lambda Andromedae", ko: "안드로메다자리 람다"}
+    ra: 354.39084
+    dec: 46.45815
+    dist_ly: 85
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.81
+    desc:
+      en: "An active yellow giant in a close binary that changes brightness as starspots rotate."
+      ko: "흑점이 돌면서 밝기가 변하는 근접 쌍성의 활동적인 노란 거성입니다."
+  - key: "HIP 14576"
+    kind: star
+    name: {en: "Algol", ko: "알골"}
+    ra: 47.04222
+    dec: 40.95565
+    dist_ly: 90
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 2.09
+    desc:
+      en: "The Demon Star of Perseus, an eclipsing binary that dims every 2.87 days."
+      ko: "2.87일마다 어두워지는 식쌍성으로, 페르세우스의 '악마의 별'입니다."
+  - key: "HIP 677"
+    kind: star
+    name: {en: "Alpheratz", ko: "알페라츠"}
+    ra: 2.09687
+    dec: 29.09043
+    dist_ly: 97
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 2.07
+    desc:
+      en: "Alpha Andromedae, the head of the Princess and a corner of the Great Square of Pegasus."
+      ko: "안드로메다 공주의 머리이자 페가수스 대사각형의 한 모서리입니다."
+  - key: "HIP 6686"
+    kind: star
+    name: {en: "Ruchbah", ko: "루크바"}
+    ra: 21.45324
+    dec: 60.23528
+    dist_ly: 99
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.66
+    desc:
+      en: "Delta Cassiopeiae, an eclipsing binary in the W of Cassiopeia."
+      ko: "카시오페이아 W자 속의 식쌍성 카시오페이아자리 델타입니다."
+  - key: "HIP 3092"
+    kind: star
+    name: {en: "Delta Andromedae", ko: "안드로메다자리 델타"}
+    ra: 9.83193
+    dec: 30.86102
+    dist_ly: 105
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.27
+    desc:
+      en: "An orange giant on the Princess's shoulder."
+      ko: "공주의 어깨에 있는 주황색 거성입니다."
+  - key: "HIP 10064"
+    kind: star
+    name: {en: "Beta Trianguli", ko: "삼각형자리 베타"}
+    ra: 32.38587
+    dec: 34.9873
+    dist_ly: 127
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.0
+    desc:
+      en: "The brightest star of the Triangle, a binary with a dusty disc."
+      ko: "먼지 원반을 가진 쌍성으로, 삼각형자리에서 가장 밝은 별입니다."
+  - key: "HIP 113963"
+    kind: star
+    name: {en: "Markab", ko: "마르카브"}
+    ra: 346.19022
+    dec: 15.20526
+    dist_ly: 133
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.49
+    desc:
+      en: "Alpha Pegasi, a corner of the Great Square of Pegasus."
+      ko: "페가수스 대사각형의 한 모서리인 페가수스자리 알파입니다."
+  - key: "HIP 114189"
+    kind: star
+    name: {en: "HR 8799", ko: "HR 8799"}
+    ra: 346.86963
+    dec: 21.13425
+    dist_ly: 133
+    dist_ref: "Gaia DR3 parallax"
+    famous: 2
+    vmag: 5.97
+    desc:
+      en: "A young star with four giant planets photographed directly."
+      ko: "거대 행성 네 개가 직접 촬영된 젊은 별입니다."
+  - key: "HIP 4436"
+    kind: star
+    name: {en: "Mu Andromedae", ko: "안드로메다자리 뮤"}
+    ra: 14.18827
+    dec: 38.49934
+    dist_ly: 136
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.86
+    desc:
+      en: "A white star used since antiquity to find the Andromeda Galaxy."
+      ko: "예로부터 안드로메다은하를 찾는 길잡이로 쓰여 온 흰색 별입니다."
+  - key: "HIP 116805"
+    kind: star
+    name: {en: "Kappa Andromedae", ko: "안드로메다자리 카파"}
+    ra: 355.10204
+    dec: 44.33393
+    dist_ly: 168
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 4.15
+    desc:
+      en: "A blue-white star with a directly imaged super-Jupiter companion."
+      ko: "직접 촬영된 초목성급 동반 천체를 가진 청백색 별입니다."
+  - key: "HIP 7607"
+    kind: star
+    name: {en: "Nembus", ko: "넴부스"}
+    ra: 24.49808
+    dec: 48.62821
+    dist_ly: 177
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.59
+    desc:
+      en: "51 Andromedae, an orange giant once counted as part of Perseus."
+      ko: "한때 페르세우스자리에 속했던 주황색 거성 안드로메다자리 51입니다."
+  - key: "HIP 113881"
+    kind: star
+    name: {en: "Scheat", ko: "셰아트"}
+    ra: 345.94351
+    dec: 28.08279
+    dist_ly: 196
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.44
+    desc:
+      en: "Beta Pegasi, a red giant at a corner of the Great Square."
+      ko: "대사각형의 한 모서리에 있는 적색 거성 페가수스자리 베타입니다."
+  - key: "HIP 5447"
+    kind: star
+    name: {en: "Mirach", ko: "미라크"}
+    ra: 17.43291
+    dec: 35.62056
+    dist_ly: 197
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 2.07
+    desc:
+      en: "Beta Andromedae, a red giant that points the way to the Andromeda Galaxy."
+      ko: "안드로메다은하로 가는 길을 가리키는 적색 거성 안드로메다자리 베타입니다."
+  - key: "HIP 3179"
+    kind: star
+    name: {en: "Schedar", ko: "쉐다르"}
+    ra: 10.12674
+    dec: 56.53733
+    dist_ly: 228
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.24
+    desc:
+      en: "Alpha Cassiopeiae, an orange giant in the W of Cassiopeia."
+      ko: "카시오페이아 W자 속의 주황색 거성 카시오페이아자리 알파입니다."
+  - key: "HIP 14328"
+    kind: star
+    name: {en: "Gamma Persei", ko: "페르세우스자리 감마"}
+    ra: 46.19913
+    dec: 53.50644
+    dist_ly: 250
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.91
+    desc:
+      en: "A yellow giant eclipsed by its companion once every 14.6 years."
+      ko: "14.6년에 한 번 동반성에 가려지는 노란 거성입니다."
+  - key: "HIP 9640"
+    kind: star
+    name: {en: "Almach", ko: "알마크"}
+    ra: 30.97476
+    dec: 42.32973
+    dist_ly: 390
+    dist_ref: "Hipparcos new reduction"
+    famous: 3
+    vmag: 2.1
+    desc:
+      en: "Gamma Andromedae, a striking gold-and-blue double star at the Princess's foot."
+      ko: "공주의 발에 있는 금빛과 푸른빛의 아름다운 이중성 안드로메다자리 감마입니다."
+  - key: "HIP 8886"
+    kind: star
+    name: {en: "Segin", ko: "세긴"}
+    ra: 28.59876
+    dec: 63.6701
+    dist_ly: 410
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.35
+    desc:
+      en: "Epsilon Cassiopeiae, a blue giant at the eastern end of the W."
+      ko: "W자의 동쪽 끝에 있는 청색 거성 카시오페이아자리 엡실론입니다."
+  - key: "HIP 11767"
+    kind: star
+    name: {en: "Polaris", ko: "북극성"}
+    ra: 37.94625
+    dec: 89.26411
+    dist_ly: 433
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 1.97
+    desc:
+      en: "The North Star, a Cepheid supergiant less than a degree from the celestial pole."
+      ko: "천구의 북극에서 1도 안에 있는 세페이드 초거성 북극성입니다."
+  - key: "HIP 15863"
+    kind: star
+    name: {en: "Mirfak", ko: "미르파크"}
+    ra: 51.08067
+    dec: 49.86118
+    dist_ly: 510
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.79
+    desc:
+      en: "Alpha Persei, a yellow-white supergiant inside the Alpha Persei Cluster."
+      ko: "알파 페르세우스 성단 안의 황백색 초거성입니다."
+  - key: "HIP 17358"
+    kind: star
+    name: {en: "Delta Persei", ko: "페르세우스자리 델타"}
+    ra: 55.73124
+    dec: 47.78755
+    dist_ly: 520
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 3.01
+    desc:
+      en: "A blue giant of the Alpha Persei moving group."
+      ko: "알파 페르세우스 운동성단에 속한 청색 거성입니다."
+  - key: "HIP 4427"
+    kind: star
+    name: {en: "Gamma Cassiopeiae", ko: "카시오페이아자리 감마"}
+    ra: 14.17714
+    dec: 60.71674
+    dist_ly: 550
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 2.15
+    desc:
+      en: "The centre star of the W, the first Be star ever recognised."
+      ko: "W자의 가운데 별로, 처음 알려진 Be형 별입니다."
+  - key: "Mel 20"
+    kind: open_cluster
+    name: {en: "Alpha Persei Cluster", ko: "알파 페르세우스 성단"}
+    ra: 52.5
+    dec: 49.0
+    dist_ly: 570
+    dist_ref: "Gaia DR2 cluster parallax (175 pc)"
+    famous: 1
+    maj_arcmin: 185
+    desc:
+      en: "A large, young naked-eye cluster gathered around Mirfak."
+      ko: "미르파크 주위에 모인 크고 젊은 맨눈 성단입니다."
+  - key: "HIP 18246"
+    kind: star
+    name: {en: "Zeta Persei", ko: "페르세우스자리 제타"}
+    ra: 58.533
+    dec: 31.88364
+    dist_ly: 750
+    dist_ref: "Hipparcos parallax"
+    famous: 1
+    vmag: 2.84
+    desc:
+      en: "A blue supergiant, the brightest member of the Perseus OB2 association."
+      ko: "페르세우스자리 OB2 성협에서 가장 밝은 청색 초거성입니다."
+  - key: "HIP 110991"
+    kind: star
+    name: {en: "Delta Cephei", ko: "세페우스자리 델타"}
+    ra: 337.29275
+    dec: 58.4152
+    dist_ly: 887
+    dist_ref: "HST parallax (Benedict 2002)"
+    famous: 2
+    vmag: 4.07
+    desc:
+      en: "The prototype Cepheid, whose 5.4-day pulsation helped measure the size of the universe."
+      ko: "5.4일 주기 맥동으로 우주의 크기를 재는 데 쓰인 세페이드의 원형입니다."
+  - key: "NGC 1499"
+    kind: emission_nebula
+    name: {en: "California Nebula", ko: "캘리포니아 성운"}
+    ra: 60.81008
+    dec: 36.36747
+    dist_ly: 1000
+    dist_ref: "literature (≈300 pc)"
+    famous: 1
+    vmag: 5.0
+    maj_arcmin: 160.0
+    desc:
+      en: "A long red nebula in Perseus shaped like the state of California, lit by Menkib."
+      ko: "멘키브가 비추는, 캘리포니아주 모양을 한 페르세우스자리의 긴 붉은 성운입니다."
+  - key: "Stock 2"
+    kind: open_cluster
+    name: {en: "Muscleman Cluster", ko: "근육맨 성단"}
+    ra: 33.0
+    dec: 59.5
+    dist_ly: 1230
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    maj_arcmin: 60
+    desc:
+      en: "A large, scattered cluster in Cassiopeia near the Double Cluster."
+      ko: "이중성단 근처 카시오페이아자리의 크고 성긴 성단입니다."
+  - key: "NGC 7023"
+    kind: reflection_nebula
+    name: {en: "Iris Nebula", ko: "붓꽃 성운"}
+    ra: 315.39842
+    dec: 68.16956
+    dist_ly: 1300
+    dist_ref: "literature (≈400 pc)"
+    famous: 1
+    vmag: 7.2
+    maj_arcmin: 10.0
+    desc:
+      en: "A blue reflection nebula in Cepheus that blooms like a flower."
+      ko: "꽃처럼 피어난 세페우스자리의 푸른 반사성운입니다."
+  - key: "NGC 752"
+    kind: open_cluster
+    name: {en: "NGC 752", ko: "NGC 752"}
+    ra: 29.39508
+    dec: 37.83339
+    dist_ly: 1430
+    dist_ref: "Gaia DR2 cluster parallax (438 pc)"
+    famous: 1
+    vmag: 5.7
+    maj_arcmin: 39.0
+    desc:
+      en: "An old, wide open cluster in Andromeda, about 1.5 billion years old."
+      ko: "약 15억 살 된 안드로메다자리의 넓고 오래된 산개성단입니다."
+  - key: "NGC 1514"
+    kind: planetary_nebula
+    name: {en: "Crystal Ball Nebula", ko: "수정구슬 성운"}
+    ra: 62.32063
+    dec: 30.77592
+    dist_ly: 1500
+    dist_ref: "Gaia DR2 central-star parallax"
+    famous: 1
+    vmag: 10.19
+    maj_arcmin: 2.2
+    desc:
+      en: "A planetary nebula in Taurus with glowing rings seen in infrared."
+      ko: "적외선에서 빛나는 고리가 보이는 황소자리의 행성상성운입니다."
+  - key: "NGC 1039"
+    kind: open_cluster
+    name: {en: "M34", ko: "M34"}
+    ra: 40.53083
+    dec: 42.74614
+    dist_ly: 1600
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.2
+    maj_arcmin: 22.5
+    desc:
+      en: "A bright open cluster in Perseus, between Algol and Almach."
+      ko: "알골과 알마크 사이에 있는 페르세우스자리의 밝은 산개성단입니다."
+  - key: "NGC 1342"
+    kind: open_cluster
+    name: {en: "NGC 1342", ko: "NGC 1342"}
+    ra: 52.91717
+    dec: 37.37939
+    dist_ly: 2100
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.7
+    maj_arcmin: 6.3
+    desc:
+      en: "A loose open cluster in Perseus."
+      ko: "페르세우스자리의 성긴 산개성단입니다."
+  - key: "Sh 2-155"
+    kind: emission_nebula
+    name: {en: "Cave Nebula", ko: "동굴 성운"}
+    ra: 344.475
+    dec: 62.5167
+    dist_ly: 2400
+    dist_ref: "literature (≈725 pc)"
+    famous: 1
+    maj_arcmin: 50
+    desc:
+      en: "A faint nebula in Cepheus with a dark, cave-like opening."
+      ko: "동굴 입구처럼 어두운 틈이 있는 세페우스자리의 희미한 성운입니다."
+  - key: "NGC 650"
+    kind: planetary_nebula
+    name: {en: "Little Dumbbell Nebula", ko: "작은 아령 성운"}
+    ra: 25.58204
+    dec: 51.57547
+    dist_ly: 2500
+    dist_ref: "literature (≈780 pc)"
+    famous: 1
+    vmag: 10.1
+    maj_arcmin: 1.12
+    desc:
+      en: "M76, a small planetary nebula in Perseus with two lobes."
+      ko: "두 개의 엽을 가진 페르세우스자리의 작은 행성상성운 M76입니다."
+  - key: "NGC 7000"
+    kind: emission_nebula
+    name: {en: "North America Nebula", ko: "북아메리카 성운"}
+    ra: 314.82142
+    dec: 44.52878
+    dist_ly: 2590
+    dist_ref: "Gaia DR2 (≈795 pc)"
+    famous: 2
+    vmag: 4.0
+    maj_arcmin: 120.0
+    desc:
+      en: "A great glowing cloud in Cygnus whose outline resembles North America."
+      ko: "윤곽이 북아메리카 대륙을 닮은 백조자리의 거대한 발광 구름입니다."
+  - key: "HIP 102098"
+    kind: star
+    name: {en: "Deneb", ko: "데네브"}
+    ra: 310.35798
+    dec: 45.28034
+    dist_ly: 2600
+    dist_ref: "Schiller & Przybilla 2008 (≈800 pc)"
+    famous: 3
+    vmag: 1.25
+    desc:
+      en: "A white supergiant, the tail of the Swan, among the most luminous stars visible to the eye."
+      ko: "백조의 꼬리에 있는 흰색 초거성으로, 맨눈에 보이는 가장 밝은 별 가운데 하나입니다."
+  - key: "NGC 7243"
+    kind: open_cluster
+    name: {en: "NGC 7243", ko: "NGC 7243"}
+    ra: 333.78575
+    dec: 49.8975
+    dist_ly: 2800
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.4
+    maj_arcmin: 15.0
+    desc:
+      en: "A scattered open cluster in Lacerta."
+      ko: "도마뱀자리의 성긴 산개성단입니다."
+  - key: "NGC 7686"
+    kind: open_cluster
+    name: {en: "NGC 7686", ko: "NGC 7686"}
+    ra: 352.53075
+    dec: 49.13411
+    dist_ly: 3000
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 5.6
+    maj_arcmin: 3.6
+    desc:
+      en: "A small open cluster in Andromeda near the Cassiopeia border."
+      ko: "카시오페이아자리 경계 근처 안드로메다자리의 작은 산개성단입니다."
+  - key: "IC 1396"
+    kind: emission_nebula
+    name: {en: "Elephant's Trunk Nebula", ko: "코끼리 코 성운"}
+    ra: 324.74008
+    dec: 57.48906
+    dist_ly: 3000
+    dist_ref: "Gaia DR2 (≈925 pc)"
+    famous: 2
+    maj_arcmin: 14.0
+    desc:
+      en: "A vast nebula in Cepheus with a dark, winding pillar of gas."
+      ko: "구불구불한 어두운 가스 기둥이 있는 세페우스자리의 거대한 성운입니다."
+  - key: "HIP 107259"
+    kind: star
+    name: {en: "Garnet Star", ko: "석류석 별"}
+    ra: 325.87691
+    dec: 58.78005
+    dist_ly: 3060
+    dist_ref: "literature (≈940 pc)"
+    famous: 2
+    vmag: 4.23
+    desc:
+      en: "Mu Cephei, a deep-red supergiant among the largest stars in the Milky Way."
+      ko: "우리 은하에서 가장 큰 별 가운데 하나인 짙은 붉은색 초거성 세페우스자리 뮤입니다."
+  - key: "HIP 117863"
+    kind: star
+    name: {en: "Rho Cassiopeiae", ko: "카시오페이아자리 로"}
+    ra: 358.59597
+    dec: 57.49938
+    dist_ly: 3400
+    dist_ref: "literature (≈1 kpc)"
+    famous: 1
+    vmag: 4.51
+    desc:
+      en: "A yellow hypergiant that throws off shells of gas in great outbursts."
+      ko: "큰 분출 때마다 가스 껍질을 뿜어내는 황색 극대거성입니다."
+  - key: "NGC 7209"
+    kind: open_cluster
+    name: {en: "NGC 7209", ko: "NGC 7209"}
+    ra: 331.28267
+    dec: 46.48353
+    dist_ly: 3800
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 7.7
+    maj_arcmin: 6.0
+    desc:
+      en: "An open cluster in Lacerta."
+      ko: "도마뱀자리의 산개성단입니다."
+  - key: "NGC 7654"
+    kind: open_cluster
+    name: {en: "M52", ko: "M52"}
+    ra: 351.20167
+    dec: 61.59317
+    dist_ly: 5000
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.9
+    maj_arcmin: 9.9
+    desc:
+      en: "A rich open cluster in Cassiopeia near the Bubble Nebula."
+      ko: "거품 성운 근처 카시오페이아자리의 풍부한 산개성단입니다."
+  - key: "NGC 129"
+    kind: open_cluster
+    name: {en: "NGC 129", ko: "NGC 129"}
+    ra: 7.49246
+    dec: 60.21117
+    dist_ly: 5300
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.5
+    maj_arcmin: 5.4
+    desc:
+      en: "A large cluster in Cassiopeia holding the Cepheid DL Cassiopeiae."
+      ko: "세페이드 카시오페이아자리 DL을 품은 카시오페이아자리의 큰 성단입니다."
+  - key: "NGC 225"
+    kind: open_cluster
+    name: {en: "Sailboat Cluster", ko: "돛단배 성단"}
+    ra: 10.90158
+    dec: 61.76694
+    dist_ly: 2100
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 7.0
+    maj_arcmin: 4.2
+    desc:
+      en: "A small open cluster in Cassiopeia whose stars trace the outline of a sailboat."
+      ko: "별들이 돛단배 윤곽을 그리는 카시오페이아자리의 작은 산개성단입니다."
+  - key: "NGC 7160"
+    kind: open_cluster
+    name: {en: "NGC 7160", ko: "NGC 7160"}
+    ra: 328.41779
+    dec: 62.60331
+    dist_ly: 3100
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.1
+    maj_arcmin: 4.2
+    desc:
+      en: "A small, bright young cluster in Cepheus."
+      ko: "세페우스자리의 작고 밝은 젊은 성단입니다."
+  - key: "NGC 1528"
+    kind: open_cluster
+    name: {en: "NGC 1528", ko: "NGC 1528"}
+    ra: 63.82863
+    dec: 51.21147
+    dist_ly: 3400
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.4
+    maj_arcmin: 9.6
+    desc:
+      en: "A rich binocular cluster in Perseus."
+      ko: "쌍안경으로 보기 좋은 페르세우스자리의 풍부한 성단입니다."
+  - key: "NGC 1027"
+    kind: open_cluster
+    name: {en: "NGC 1027", ko: "NGC 1027"}
+    ra: 40.64608
+    dec: 61.59436
+    dist_ly: 3400
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.7
+    maj_arcmin: 7.8
+    desc:
+      en: "A loose open cluster in Cassiopeia near the Heart Nebula."
+      ko: "하트 성운 근처 카시오페이아자리의 성긴 산개성단입니다."
+  - key: "NGC 40"
+    kind: planetary_nebula
+    name: {en: "Bow-Tie Nebula", ko: "나비넥타이 성운"}
+    ra: 3.25429
+    dec: 72.52194
+    dist_ly: 3500
+    dist_ref: "literature (≈1.1 kpc)"
+    famous: 1
+    vmag: 11.89
+    maj_arcmin: 0.8
+    desc:
+      en: "A planetary nebula in Cepheus shaped like a bow tie around a hot carbon-rich star."
+      ko: "뜨거운 탄소 별을 둘러싼 나비넥타이 모양의 세페우스자리 행성상성운입니다."
+  - key: "NGC 7662"
+    kind: planetary_nebula
+    name: {en: "Blue Snowball Nebula", ko: "파란 눈덩이 성운"}
+    ra: 351.47458
+    dec: 42.53494
+    dist_ly: 5600
+    dist_ref: "literature (≈1.7 kpc)"
+    famous: 1
+    vmag: 8.3
+    maj_arcmin: 0.28
+    desc:
+      en: "A bright blue planetary nebula in Andromeda."
+      ko: "안드로메다자리의 밝고 푸른 행성상성운입니다."
+  - key: "NGC 7635"
+    kind: emission_nebula
+    name: {en: "Bubble Nebula", ko: "거품 성운"}
+    ra: 350.19
+    dec: 61.21236
+    dist_ly: 7100
+    dist_ref: "literature (≈2.2 kpc)"
+    famous: 1
+    vmag: 11.0
+    maj_arcmin: 15.0
+    desc:
+      en: "A bubble of gas blown by the wind of a single massive star."
+      ko: "무거운 별 하나의 항성풍이 불어 만든 가스 거품입니다."
+  - key: "NGC 869"
+    kind: open_cluster
+    name: {en: "Double Cluster (h Persei)", ko: "이중성단 (페르세우스자리 h)"}
+    ra: 34.744
+    dec: 57.11725
+    dist_ly: 7500
+    dist_ref: "Gaia DR2 cluster parallax (≈2.3 kpc)"
+    famous: 2
+    vmag: 3.7
+    maj_arcmin: 14.4
+    desc:
+      en: "The western half of the Double Cluster, two young clusters side by side in Perseus."
+      ko: "페르세우스자리에 나란히 있는 두 젊은 성단, 이중성단의 서쪽 절반입니다."
+  - key: "NGC 884"
+    kind: open_cluster
+    name: {en: "Double Cluster (χ Persei)", ko: "이중성단 (페르세우스자리 χ)"}
+    ra: 35.63375
+    dec: 57.14411
+    dist_ly: 7600
+    dist_ref: "Gaia DR2 cluster parallax (≈2.3 kpc)"
+    famous: 2
+    vmag: 3.8
+    maj_arcmin: 10.5
+    desc:
+      en: "The eastern half of the Double Cluster, rich in red supergiants."
+      ko: "적색 초거성이 많은 이중성단의 동쪽 절반입니다."
+  - key: "IC 1805"
+    kind: emission_nebula
+    name: {en: "Heart Nebula", ko: "하트 성운"}
+    ra: 38.17296
+    dec: 61.45689
+    dist_ly: 7500
+    dist_ref: "literature (≈2.3 kpc)"
+    famous: 2
+    vmag: 6.5
+    maj_arcmin: 60.0
+    desc:
+      en: "A heart-shaped nebula in Cassiopeia carved by the young cluster Melotte 15."
+      ko: "젊은 성단 멜로트 15가 깎아 낸 카시오페이아자리의 하트 모양 성운입니다."
+  - key: "IC 1848"
+    kind: emission_nebula
+    name: {en: "Soul Nebula", ko: "영혼 성운"}
+    ra: 42.79413
+    dec: 60.40247
+    dist_ly: 7500
+    dist_ref: "literature (≈2.3 kpc)"
+    famous: 1
+    vmag: 6.5
+    maj_arcmin: 40.0
+    desc:
+      en: "The Heart Nebula's neighbour, a star-forming cloud with several young clusters."
+      ko: "하트 성운의 이웃으로, 젊은 성단 여럿이 있는 별 탄생 구름입니다."
+  - key: "NGC 7789"
+    kind: open_cluster
+    name: {en: "Caroline's Rose", ko: "캐롤라인의 장미"}
+    ra: 359.35025
+    dec: 56.70828
+    dist_ly: 7600
+    dist_ref: "Gaia DR2 cluster parallax"
+    famous: 1
+    vmag: 6.7
+    maj_arcmin: 14.4
+    desc:
+      en: "A rich old cluster in Cassiopeia whose dark lanes look like rose petals."
+      ko: "어두운 틈이 장미 꽃잎처럼 보이는 카시오페이아자리의 풍부하고 오래된 성단입니다."
+  - key: "SN 1572"
+    kind: snr
+    name: {en: "Tycho's Supernova Remnant", ko: "티코 초신성 잔해"}
+    ra: 6.3404
+    dec: 64.1375
+    dist_ly: 8000
+    dist_ref: "literature (≈2.5 kpc)"
+    famous: 1
+    maj_arcmin: 8
+    desc:
+      en: "The remnant of the supernova that Tycho Brahe observed in 1572."
+      ko: "1572년 티코 브라헤가 관측한 초신성의 잔해입니다."
+  - key: "Cas A"
+    kind: snr
+    name: {en: "Cassiopeia A", ko: "카시오페이아 A"}
+    ra: 350.85
+    dec: 58.815
+    dist_ly: 11000
+    dist_ref: "Reed et al. 1995 (3.4 kpc)"
+    famous: 2
+    maj_arcmin: 5
+    desc:
+      en: "The youngest known supernova remnant in the Milky Way, about 350 years old, and the brightest radio source beyond the Solar System."
+      ko: "약 350년 된 우리 은하의 가장 젊은 초신성 잔해로, 태양계 밖에서 가장 밝은 전파원입니다."
+  - key: "NGC 224"
+    kind: galaxy
+    name: {en: "Andromeda Galaxy", ko: "안드로메다은하"}
+    ra: 10.68479
+    dec: 41.26906
+    dist_ly: 2500000
+    dist_ref: "Cepheid/TRGB consensus (≈765 kpc)"
+    famous: 3
+    vmag: 3.44
+    maj_arcmin: 177.83
+    desc:
+      en: "M31, the nearest large spiral galaxy, on course to merge with the Milky Way in a few billion years."
+      ko: "가장 가까운 큰 나선은하 M31로, 수십억 년 뒤 우리 은하와 합쳐질 것입니다."
+  - key: "NGC 221"
+    kind: galaxy
+    name: {en: "M32", ko: "M32"}
+    ra: 10.67429
+    dec: 40.86528
+    dist_ly: 2650000
+    dist_ref: "SBF (Tonry et al. 2001)"
+    famous: 2
+    vmag: 8.13
+    maj_arcmin: 7.74
+    desc:
+      en: "A compact elliptical satellite of the Andromeda Galaxy."
+      ko: "안드로메다은하의 작고 촘촘한 타원 위성은하입니다."
+  - key: "NGC 205"
+    kind: galaxy
+    name: {en: "M110", ko: "M110"}
+    ra: 10.092
+    dec: 41.68531
+    dist_ly: 2690000
+    dist_ref: "McConnachie et al. 2005 (824 kpc)"
+    famous: 2
+    vmag: 8.15
+    maj_arcmin: 16.22
+    desc:
+      en: "A dwarf elliptical satellite of the Andromeda Galaxy."
+      ko: "안드로메다은하의 왜소 타원 위성은하입니다."
+  - key: "NGC 598"
+    kind: galaxy
+    name: {en: "Triangulum Galaxy", ko: "삼각형자리은하"}
+    ra: 23.46204
+    dec: 30.66022
+    dist_ly: 2730000
+    dist_ref: "McConnachie et al. 2005 (≈840 kpc)"
+    famous: 3
+    vmag: 5.79
+    maj_arcmin: 62.09
+    desc:
+      en: "M33, the third-largest galaxy of the Local Group, a loose spiral."
+      ko: "국부 은하군에서 세 번째로 큰 은하인 느슨한 나선은하 M33입니다."
+
+  # --- Other famous anchors (future courses: Lyra, Cygnus, Virgo, ...) ---
+  - key: "HIP 91262"
+    kind: star
+    name: {en: "Vega", ko: "베가"}
+    ra: 279.2346
+    dec: 38.78369
+    dist_ly: 25.04
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: 0.03
+    desc:
+      en: "A bright white star in Lyra, the Weaver of the Summer Triangle."
+      ko: "거문고자리의 밝은 흰색 별로, 여름의 대삼각형의 직녀성입니다."
+  - key: "HIP 113368"
+    kind: star
+    name: {en: "Fomalhaut", ko: "포말하우트"}
+    ra: 344.41257
+    dec: -29.62224
+    dist_ly: 25.1
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 1.17
+    desc:
+      en: "A white star surrounded by a wide ring of icy debris."
+      ko: "얼음 잔해로 된 넓은 고리에 둘러싸인 흰색 별입니다."
+  - key: "HIP 69673"
+    kind: star
+    name: {en: "Arcturus", ko: "아크투루스"}
+    ra: 213.91545
+    dec: 19.18241
+    dist_ly: 36.7
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: -0.05
+    desc:
+      en: "The orange giant of Boötes, the brightest star in the northern celestial hemisphere."
+      ko: "목동자리의 주황색 거성으로, 북반구 하늘에서 가장 밝은 별입니다."
+  - key: "HIP 30438"
+    kind: star
+    name: {en: "Canopus", ko: "카노푸스"}
+    ra: 95.98792
+    dec: -52.69566
+    dist_ly: 310
+    dist_ref: "Hipparcos parallax"
+    famous: 3
+    vmag: -0.62
+    desc:
+      en: "The second-brightest star of the night sky, a white supergiant in Carina."
+      ko: "밤하늘에서 두 번째로 밝은 별로, 용골자리의 흰색 초거성입니다."
+  - key: "HIP 7588"
+    kind: star
+    name: {en: "Achernar", ko: "아케르나르"}
+    ra: 24.42834
+    dec: -57.23676
+    dist_ly: 139
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 0.45
+    desc:
+      en: "The flattest star known, spinning so fast its equator bulges outward."
+      ko: "너무 빨리 자전해 적도가 크게 부푼, 알려진 가장 납작한 별입니다."
+  - key: "HIP 8102"
+    kind: star
+    name: {en: "Tau Ceti", ko: "고래자리 타우"}
+    ra: 26.01719
+    dec: -15.93748
+    dist_ly: 11.9
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 3.49
+    desc:
+      en: "A nearby Sun-like star with a thick debris disc."
+      ko: "두꺼운 잔해 원반을 가진 가까운 태양 같은 별입니다."
+  - key: "Wolf 359"
+    kind: star
+    name: {en: "Wolf 359", ko: "울프 359"}
+    ra: 164.12226
+    dec: 7.01532
+    dist_ly: 7.86
+    dist_ref: "Gaia DR3 parallax"
+    famous: 2
+    vmag: 13.45
+    desc:
+      en: "One of the faintest and nearest red dwarfs, in Leo."
+      ko: "사자자리의, 가장 가깝고 어두운 적색 왜성 가운데 하나입니다."
+  - key: "HIP 54035"
+    kind: star
+    name: {en: "Lalande 21185", ko: "랄랑드 21185"}
+    ra: 165.83448
+    dec: 35.96988
+    dist_ly: 8.31
+    dist_ref: "Gaia DR3 parallax"
+    famous: 1
+    vmag: 7.49
+    desc:
+      en: "The brightest red dwarf in the northern sky, with two known planets."
+      ko: "북쪽 하늘에서 가장 밝은 적색 왜성으로, 행성 두 개가 알려져 있습니다."
+  - key: "HIP 104214"
+    kind: star
+    name: {en: "61 Cygni", ko: "백조자리 61"}
+    ra: 316.72191
+    dec: 38.74941
+    dist_ly: 11.4
+    dist_ref: "Hipparcos parallax"
+    famous: 2
+    vmag: 5.2
+    desc:
+      en: "The first star whose distance was measured, by Bessel in 1838."
+      ko: "1838년 베셀이 처음으로 거리를 잰 별입니다."
+  - key: "Cyg X-1"
+    kind: black_hole
+    name: {en: "Cygnus X-1", ko: "백조자리 X-1"}
+    ra: 299.59032
+    dec: 35.2016
+    dist_ly: 7240
+    dist_ref: "Miller-Jones et al. 2021 (2.22 kpc)"
+    famous: 3
+    vmag: 8.84
+    desc:
+      en: "The first object widely accepted as a black hole, about 21 solar masses, feeding on a blue supergiant."
+      ko: "청색 초거성의 가스를 삼키는 태양 질량 약 21배의 블랙홀로, 처음 널리 인정된 블랙홀입니다."
+  - key: "NGC 6720"
+    kind: planetary_nebula
+    name: {en: "Ring Nebula", ko: "고리 성운"}
+    ra: 283.39587
+    dec: 33.02858
+    dist_ly: 2570
+    dist_ref: "Gaia DR3 central-star parallax (≈790 pc)"
+    famous: 3
+    vmag: 8.8
+    maj_arcmin: 1.27
+    desc:
+      en: "M57, a glowing ring of gas cast off by a dying star in Lyra."
+      ko: "거문고자리의 죽어 가는 별이 내뿜은 빛나는 가스 고리 M57입니다."
+  - key: "NGC 4486"
+    kind: galaxy
+    name: {en: "M87", ko: "M87"}
+    ra: 187.70592
+    dec: 12.39111
+    dist_ly: 53500000
+    dist_ref: "EHT Collaboration 2019 (16.4 Mpc)"
+    famous: 3
+    vmag: 9.0
+    maj_arcmin: 7.11
+    desc:
+      en: "A giant elliptical galaxy at the heart of the Virgo Cluster, with a jet thousands of light-years long."
+      ko: "처녀자리 은하단 중심의 거대 타원은하로, 수천 광년 길이의 제트를 뿜습니다."
+  - key: "M87*"
+    kind: black_hole
+    name: {en: "M87*", ko: "M87*"}
+    ra: 187.70593
+    dec: 12.39112
+    dist_ly: 53500000
+    dist_ref: "EHT Collaboration 2019 (16.4 Mpc)"
+    famous: 3
+    desc:
+      en: "The 6.5-billion-solar-mass black hole of M87, the first ever imaged, in 2019."
+      ko: "2019년 처음으로 모습이 촬영된, 태양 질량 65억 배의 M87 중심 블랙홀입니다."
+  - key: "NGC 4594"
+    kind: galaxy
+    name: {en: "Sombrero Galaxy", ko: "솜브레로 은하"}
+    ra: 189.99762
+    dec: -11.62306
+    dist_ly: 31100000
+    dist_ref: "TRGB (9.55 Mpc)"
+    famous: 3
+    vmag: 8.59
+    maj_arcmin: 8.45
+    desc:
+      en: "M104, a spiral galaxy seen nearly edge-on with a bright bulge and a dark dust ring."
+      ko: "밝은 팽대부와 어두운 먼지 고리가 보이는, 거의 옆에서 본 나선은하 M104입니다."
+  - key: "3C 273"
+    kind: quasar
+    name: {en: "3C 273", ko: "3C 273"}
+    ra: 187.27792
+    dec: 2.05239
+    dist_ly: 2100000000
+    dist_ref: "comoving, z = 0.158"
+    famous: 3
+    desc:
+      en: "The first quasar identified, in 1963, and the brightest in our sky."
+      ko: "1963년 처음 확인된 퀘이사로, 우리 하늘에서 가장 밝은 퀘이사입니다."

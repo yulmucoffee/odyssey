@@ -1,0 +1,14 @@
+objects:
+  - {key: SOL-MOON, kind: moon, name: {en: Moon, ko: 달}, dist_au: 0.00257, famous: 3}
+  - {key: SOL-MERCURY, kind: planet, name: {en: Mercury, ko: 수성}, dist_au: 0.387, famous: 3}
+  - {key: SOL-VENUS, kind: planet, name: {en: Venus, ko: 금성}, dist_au: 0.723, famous: 3}
+  - {key: SOL-MARS, kind: planet, name: {en: Mars, ko: 화성}, dist_au: 1.524, famous: 3}
+  - {key: SOL-JUPITER, kind: planet, name: {en: Jupiter, ko: 목성}, dist_au: 5.20, famous: 3}
+  - {key: SOL-SATURN, kind: planet, name: {en: Saturn, ko: 토성}, dist_au: 9.58, famous: 3}
+  - {key: SOL-URANUS, kind: planet, name: {en: Uranus, ko: 천왕성}, dist_au: 19.2, famous: 3}
+  - {key: SOL-NEPTUNE, kind: planet, name: {en: Neptune, ko: 해왕성}, dist_au: 30.1, famous: 3}
+  - {key: SOL-PLUTO, kind: dwarf, name: {en: Pluto, ko: 명왕성}, dist_au: 39.5, famous: 3}
+  - {key: SC-VOYAGER-2, kind: spacecraft, name: {en: Voyager 2, ko: 보이저 2호}, ra: 300.0, dec: -59.5, dist_au: 141, famous: 2}
+  - {key: HIP 70890, kind: star, name: {en: Proxima Centauri, ko: 프록시마 센타우리}, famous: 3}
+  - {key: HIP 68702, kind: star, name: {en: Hadar, ko: 하다르}, famous: 2}
+  - {key: NGC 5139, kind: globular_cluster, name: {en: Omega Centauri, ko: 오메가 센타우리}, dist_ly: 17090, famous: 3}
