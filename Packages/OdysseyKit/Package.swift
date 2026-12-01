@@ -5,15 +5,12 @@ let package = Package(
     name: "OdysseyKit",
     platforms: [.iOS(.v26), .macOS(.v26)],
     products: [
-        .library(name: "OdysseyFeatures", targets: ["OdysseyFeatures"]),
         .library(name: "OdysseyCore", targets: ["OdysseyCore"]),
+        .library(name: "OdysseyActivity", targets: ["OdysseyActivity"]),
     ],
     targets: [
         .target(name: "OdysseyCore"),
-        .target(name: "OdysseyRender", dependencies: ["OdysseyCore"],
-                resources: [.process("Shaders"), .copy("Assets")]),
-        .target(name: "OdysseyDesign"),
-        .target(name: "OdysseyFeatures", dependencies: ["OdysseyCore", "OdysseyRender", "OdysseyDesign"]),
+        .target(name: "OdysseyActivity"),
         .testTarget(name: "OdysseyCoreTests", dependencies: ["OdysseyCore"]),
     ]
 )
