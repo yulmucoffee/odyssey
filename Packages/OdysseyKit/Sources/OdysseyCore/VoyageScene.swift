@@ -15,7 +15,7 @@ public struct WaypointInfo: Sendable, Hashable, Codable {
     public var kind: ObjectKind
     public var ra: Double                // degrees, J2000
     public var dec: Double               // degrees, J2000
-    public var distanceLy: Double        // from Earth (tour bodies: mean heliocentric)
+    public var distanceLy: Double        // from Earth (tour bodies: geocentric at the route date)
     public var vmag: Double?
     public var bv: Double?
     public var radiusRsun: Double?

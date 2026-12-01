@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "OdysseyCore", targets: ["OdysseyCore"]),
         .library(name: "OdysseyActivity", targets: ["OdysseyActivity"]),
         .library(name: "OdysseyCelestial", targets: ["OdysseyCelestial"]),
+        .library(name: "OdysseyEphemeris", targets: ["OdysseyEphemeris"]),
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"), // MIT
@@ -16,14 +17,16 @@ let package = Package(
         .target(name: "OdysseyCore"),
         .target(name: "OdysseyActivity"),
         .testTarget(name: "OdysseyCoreTests", dependencies: ["OdysseyCore"]),
+        .target(name: "OdysseyEphemeris", dependencies: ["OdysseyCore"]),
+        .testTarget(name: "OdysseyEphemerisTests", dependencies: ["OdysseyEphemeris", "OdysseyCore"]),
         .target(
             name: "OdysseyCelestial",
-            dependencies: ["OdysseyCore", .product(name: "GRDB", package: "GRDB.swift")],
+            dependencies: ["OdysseyCore", "OdysseyEphemeris", .product(name: "GRDB", package: "GRDB.swift")],
             resources: [.copy("Resources/celestial.sqlite"), .copy("Resources/ATTRIBUTION.md")]
         ),
         .testTarget(
             name: "OdysseyCelestialTests",
-            dependencies: ["OdysseyCelestial", .product(name: "GRDB", package: "GRDB.swift")]
+            dependencies: ["OdysseyCelestial", "OdysseyEphemeris", .product(name: "GRDB", package: "GRDB.swift")]
         ),
     ]
 )
